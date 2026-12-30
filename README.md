@@ -1,10 +1,12 @@
 # CMVKG-Guard: Trustworthy Vision-Language Models
 
-> **Published:** Dang, Q.-V., Nguyen, N.-S.-A., Vo, T.-B.-D., Dinh, M. N., Le, D., Vu, H. V., & Nguyen, P. L. (2026). Real-time hallucination correction in vision-language models using dynamic knowledge graph verification. *Discover Artificial Intelligence*, 6, 1607. [https://doi.org/10.1007/s44163-026-01778-z](https://doi.org/10.1007/s44163-026-01778-z)
+> **Paper 1, published (Scimago Q1):** Dang, Q.-V., Nguyen, N.-S.-A., Vo, T.-B.-D., Dinh, M. N., Le, D., Vu, H. V., & Nguyen, P. L. (2026). Real-time hallucination correction in vision-language models using dynamic knowledge graph verification. *Discover Artificial Intelligence*, 6, 1607. [https://doi.org/10.1007/s44163-026-01778-z](https://doi.org/10.1007/s44163-026-01778-z)
+>
+> **Paper 2, accepted (Scimago Q1):** Dang, Q.-V., Le, D., Dinh, M. N., Nguyen, P.-L., Vu, H.-V., & Nguyen, N.-S.-A. (2026). Certified correction of object hallucinations in vision–language models: Guarantees, gains and failure modes under a pre-specified protocol. *Array*, accepted for publication.
 
 ## Citation
 
-If you use this code or build on this work, please cite the paper:
+If you use this code or build on this work, please cite the relevant paper:
 
 ```bibtex
 @article{dang2026cmvkgguard,
@@ -16,6 +18,14 @@ If you use this code or build on this work, please cite the paper:
   year    = {2026},
   doi     = {10.1007/s44163-026-01778-z},
   url     = {https://doi.org/10.1007/s44163-026-01778-z}
+}
+
+@article{dang2026ccrc,
+  title   = {Certified Correction of Object Hallucinations in Vision--Language Models: Guarantees, Gains and Failure Modes under a Pre-specified Protocol},
+  author  = {Dang, Quang-Vinh and Le, Dat and Dinh, Minh Ngoc and Nguyen, Phuong-Lan and Vu, Hoang-Viet and Nguyen, Ngoc-Son-An},
+  journal = {Array},
+  year    = {2026},
+  note    = {Accepted for publication}
 }
 ```
 
@@ -55,8 +65,8 @@ CMVKG-Guard is a research project focused on developing a novel framework for de
 
 ## Papers
 
-1. **Paper 1 — "Real-time hallucination correction in vision-language models using dynamic knowledge graph verification" (CMVKG-Guard).** Published in *Discover Artificial Intelligence* 6, 1607 (7 August 2026), [doi:10.1007/s44163-026-01778-z](https://doi.org/10.1007/s44163-026-01778-z). Code and manuscript in [`paper1/`](paper1/).
-2. **Paper 2 — "Certified Correction of Object Hallucinations in Vision–Language Models" (CCRC).** Under review. Everything is in [`paper2/`](paper2/); code, data and manuscript source are in `paper2/conformal_followup/`, which the manuscript refers to as `conformal_followup`.
+1. **Paper 1 — "Real-time hallucination correction in vision-language models using dynamic knowledge graph verification" (CMVKG-Guard).** Published in *Discover Artificial Intelligence* (Springer Nature, Scimago Q1) 6, 1607 (7 August 2026), [doi:10.1007/s44163-026-01778-z](https://doi.org/10.1007/s44163-026-01778-z). Code and manuscript in [`paper1/`](paper1/).
+2. **Paper 2 — "Certified Correction of Object Hallucinations in Vision–Language Models: Guarantees, Gains and Failure Modes under a Pre-specified Protocol" (CCRC).** Accepted for publication in *Array* (Elsevier, Scimago Q1), December 2026; the DOI will be added when it is available. Everything is in [`paper2/`](paper2/); code, data and manuscript source are in `paper2/conformal_followup/`, which the manuscript refers to as `conformal_followup`.
 
 ## Usage
 
