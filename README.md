@@ -66,7 +66,7 @@ CMVKG-Guard is a research project focused on developing a novel framework for de
 ## Papers
 
 1. **Paper 1 — "Real-time hallucination correction in vision-language models using dynamic knowledge graph verification" (CMVKG-Guard).** Published in *Discover Artificial Intelligence* (Springer Nature, Scimago Q1) 6, 1607 (7 August 2026), [doi:10.1007/s44163-026-01778-z](https://doi.org/10.1007/s44163-026-01778-z). Code and manuscript in [`paper1/`](paper1/).
-2. **Paper 2 — "Certified Correction of Object Hallucinations in Vision–Language Models: Guarantees, Gains and Failure Modes under a Pre-specified Protocol" (CCRC).** Accepted for publication in *Array* (Elsevier, Scimago Q1), December 2026; the DOI will be added when it is available. Everything is in [`paper2/`](paper2/); code, data and manuscript source are in `paper2/conformal_followup/`, which the manuscript refers to as `conformal_followup`.
+2. **Paper 2 — "Certified Correction of Object Hallucinations in Vision–Language Models: Guarantees, Gains and Failure Modes under a Pre-specified Protocol" (CCRC).** Accepted for publication in *Array* (Elsevier, Scimago Q1), December 2026; the DOI will be added when it is available. Corresponding author: Minh Ngoc Dinh. Everything is in [`paper2/`](paper2/); code, data and manuscript source are in `paper2/conformal_followup/`, which the manuscript refers to as `conformal_followup`.
 
 ## Usage
 

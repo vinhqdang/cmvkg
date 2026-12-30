@@ -3,7 +3,7 @@
 - Reached Array by transfer from Machine Learning with Applications. The submitted version is `submission_mlwa/`, source `conformal_followup/manuscript_mlwa/`.
 - Decision 2026-12-29: revise and resubmit, one reviewer, four comments. Revision due 2027-01-19. 
 - **Revision submitted 2026-12-30 as ARRAY-D-26-08345R1.** Package as of commit `c5750fd`.
-- **Accepted for publication in Array, December 2026** (handling editor: Prof. Muhamad Akrom). Next: publisher contact, proofs, DOI.
+- **Accepted for publication in Array, December 2026** (handling editor: Prof. Muhamad Akrom). Next: publisher contact, proofs, DOI. Corresponding author: Minh Ngoc Dinh; Quang-Vinh Dang is the submitting author in Editorial Manager. Check this on the proof.
 - Revised source: `conformal_followup/manuscript_array/`. Primary analysis: `conformal_followup/revision/exp_large.py` on 6,000 COCO images (plan and questions `make_coco_large.py`, `coco_large_questions.json`; signals `conformal_followup/coco_large_{llava,qwen}.jsonl`). Newer-model check: `exp_newer.py`, `coco_large_{ov25,qwen38}.jsonl`. Other new analyses: `conformal_followup/revision/exp_unit.py`, `exp_unit_sim.py`, `exp_overlap.py`, `exp_transfer.py`, `exp_origid.py` (sensitivity to the two duplicated AMBER photographs, which every other script merges); tables and figures `make_tables_array.py`; numbering of the response letter `fill_response.py` (template `template/response-template.tex`).
 
 | File (prefix `Dang_CCRC_ARRAY-D-26-08345_`) | Use |
