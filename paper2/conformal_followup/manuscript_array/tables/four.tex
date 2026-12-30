@@ -1,0 +1,29 @@
+\begin{tabular}{@{}c@{}}
+\begin{tabular}{lcccccc}
+\toprule
+ & base & \multicolumn{3}{c}{coverage (\%)} & \multicolumn{2}{c}{gain in coverage (points)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Model & error (\%) & Filter & Confirm only & CCRC & CCRC $-$ filter & CCRC $-$ confirm\\
+\midrule
+LLaVA-1.5-7B & 14.6 & 85.6 & 88.5 & 91.6 & +6.1 [+4.5, +7.5] & +3.1 [+2.1, +3.9]\\
+Qwen2-VL-2B & 11.4 & 92.0 & 93.7 & 95.8 & +3.9 [+2.5, +8.7] & +2.1 [+1.2, +2.9]\\
+\addlinespace
+LLaVA-OneVision-2.5-9B & 12.9 & 90.3 & 92.3 & 95.7 & +5.4 [+4.1, +8.1] & +3.4 [+2.5, +4.4]\\
+Qwen3.8-27B & 10.4 & 95.4 & 96.0 & 96.8 & +1.4 [+0.7, +4.5] & +0.9 [+0.3, +1.5]\\
+\bottomrule
+\end{tabular}\\
+\noalign{\vskip 1em}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{3}{c}{abstention (\%)} & \multicolumn{2}{c}{fewer abstentions with CCRC (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model & Filter & Confirm only & CCRC & than filter & than confirm only\\
+\midrule
+LLaVA-1.5-7B & 14.4 & 11.5 & 8.4 & 42 [34, 48] & 27 [19, 33]\\
+Qwen2-VL-2B & 8.0 & 6.3 & 4.2 & 48 [38, 67] & 34 [21, 42]\\
+\addlinespace
+LLaVA-OneVision-2.5-9B & 9.7 & 7.7 & 4.3 & 56 [47, 68] & 45 [34, 54]\\
+Qwen3.8-27B & 4.6 & 4.0 & 3.2 & 31 [20, 61] & 22 [11, 29]\\
+\bottomrule
+\end{tabular}
+\end{tabular}

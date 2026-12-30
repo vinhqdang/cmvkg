@@ -1,0 +1,84 @@
+\section{Free-form generation: a matched-prefix test of mid-sequence repair}
+\label{sec:sequential}
+
+In a caption, replacing a hallucinated word keeps a sentence that deletion would damage. Extending the guarantee of \S\ref{sec:method} to this setting meets two obstacles. Editing a prefix makes
+later tokens off-policy, which is feedback covariate shift \citep{fannjiang2022fcs} and falls outside weighted conformal
+methods \citep{tibshirani2019}, and per-claim guarantees say nothing about a whole sequence. A small experiment measures how much a correct edit changes what follows.
+
+\paragraph{Design}
+For each image we generate a caption greedily, locate the first hallucinated object mention at position $t$ using AMBER's
+per-image present and absent object lists, and build two prefixes identical up to $t$: one that keeps the hallucinated
+word and one that substitutes the best-detected object the image contains. We continue decoding the same number of
+tokens from each and count hallucinated mentions in the continuations. The only difference between the two
+continuations is the intervention. We also count over the whole caption (shared prefix, flagged claim and continuation). The flagged claim is the first false mention, so the shared prefix has none, and the substitute is an object annotated as present, so the original caption has one false mention more
+than its continuation and the repaired caption has none beyond its continuation. The unit is the matched pair ($n=121$ images); there is one repair per pair.
+
+\paragraph{Result}
+Repair lowers the number of false mentions in the full caption and raises it in the continuation (Table~\ref{tab:monotone}, Figure~\ref{fig:monotonicity}). Over the full caption, false mentions fall from $2.207$ to $1.413$, a net change of $-0.793\pm0.091$ ($95\%$ interval $[-0.973,-0.614]$, $t(120)=-8.73$, $p<10^{-13}$; Wilcoxon $p<10^{-10}$):
+$76$ captions have fewer, $36$ the same number and $9$ more. The edit removes one false mention by construction, and part of that is lost downstream: hallucinated mentions
+in the continuation rise from $1.207$ to $1.413$, a paired difference of $+0.207\pm0.091$ ($t(120)=2.27$, two-sided
+$p=0.025$), with $45$ pairs worsening, $25$ improving and $51$ tied. A Wilcoxon signed-rank test ($p=0.035$) and an exact sign test
+($p=0.022$) agree. The Hodges--Lehmann estimate is $0.000$, and $42\%$ of pairs are tied. About a fifth of the direct benefit of the edit ($0.207$ of $1$) is thus offset in the continuation.
+
+\begin{table}[t]
+\centering
+\caption{Paired matched-prefix test ($n=121$). All $p$-values are two-sided. The per-pair share is defined for the $111$ pairs in which both continuations mention an object; for the pooled share the last column gives the difference and its $95\%$ bootstrap interval over pairs.}
+\label{tab:monotone}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Measure & Original & Repaired & paired difference ($p$)\\
+\midrule
+\multicolumn{4}{l}{\emph{Full caption (prefix, flagged claim and continuation)}}\\
+Hallucinated mentions (mean)      & 2.207 & 1.413 & $-0.793$ ($<0.001$)\\
+\addlinespace
+\multicolumn{4}{l}{\emph{Continuation only}}\\
+Hallucinated mentions (mean)      & 1.207 & 1.413 & $+0.207$ ($0.025$)\\
+Faithful mentions (mean)          & 1.579 & 1.752 & $+0.174$ ($0.077$)\\
+Continuation length (words)       & 33.4  & 32.9  & $-0.55$ ($0.092$)\\
+Hallucinated share, mean over pairs ($n=111$) & 0.453 & 0.449 & $-0.004$ ($0.884$)\\
+Hallucinated share, pooled over mentions & 0.433 & 0.446 & $+0.013$ $[-0.036,+0.062]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_monotonicity.png}
+\caption{(A) Mean false mentions over the full caption and in the continuation alone, after keeping or repairing the flagged claim (standard errors).
+(B) Distribution of the paired difference for both measures.}
+\label{fig:monotonicity}
+\end{figure}
+
+\paragraph{What the experiment can support}
+The experiment shows that a correct local edit can increase the number of subsequent false mentions. Although the average full-caption count decreases, nine of the $121$ captions contain more false mentions after repair. Consequently, a sequence-level guarantee cannot be justified solely by the correctness of the edited claim. It must also account for changes in the continuation.
+
+The size of the downstream effect is uncertain: values in $[+0.03,+0.39]$ are compatible with the data. The hallucinated share does not change detectably. It can be averaged in two ways: pooling all mentions gives $0.433\to0.446$ and weights
+captions by how many objects they mention, and averaging the share within each pair gives $0.453\to0.449$ ($p=0.884$) and weights captions equally. The substitute is
+always an object annotated as present, so the net benefit is that of an edit that is never wrong; a detector in its place would sometimes insert a false mention. The captions end with a continuation of fixed length, so nothing is known about later text.
+
+\paragraph{An error decomposition}
+For a sequence of claims let $F(O)$ be the number of false claims and $\Risk(O)=\E[F(O)]$ the expected count per
+sequence. Let a repair rule replace claims at a random set $P$ of positions, producing $O'$.
+Write $W$ for the number of wrong repaired claims, $F_P(O)$ for the number of false \emph{original} claims at the
+repaired positions, and $\Delta$ for the signed change in the number of false claims at non-repaired positions
+between $O'$ and $O$.
+
+\begin{proposition}[Error decomposition for sequential repair]
+\label{prop:coupling}
+$F(O')=F(O)-F_P(O)+W+\Delta$ pointwise, hence
+\[
+\Risk(O')=\Risk(O)+\E[W]-\E[F_P(O)]+\Iota\ \le\ \Risk(O)+\E[W]+\Iota,\qquad \Iota:=\E[\Delta].
+\]
+$\Iota$ is signed: a repair that prevents later errors makes it negative. If at most one claim is repaired per
+sequence, $\E[W]=\Pr[X\in R]\,\Pr[\text{repair wrong}\mid X\in R]$; in general $\E[W]=\sum_t\Pr[t\in P,\ \text{repair at }t\text{ wrong}]$ is an expected
+count over repair opportunities.
+\end{proposition}
+\begin{proof}
+The false claims of $O'$ are those at repaired positions (the wrong repairs, $W$) plus those at non-repaired positions. The false claims of $O$ are
+those at repaired positions ($F_P(O)$) plus those at non-repaired positions. Subtracting gives the identity, and taking
+expectations gives the equality; $F_P(O)\ge0$ gives the bound.
+\end{proof}
+
+In the matched-prefix experiment one claim is repaired per pair, with $F_P(O)=1$ and $W=0$, so $\widehat\Iota=+0.207$ and the identity gives the full-caption change, $0-1+0.207=-0.793$. As a hypothetical reading, if $\Iota$ kept this value whether or not the edit is right, a repair rule would lower the expected count as long as it is wrong with probability below $0.79$; the experiment, in which no edit is wrong, does not test this.
+A sequential procedure would have to price the continuation as well as the claim. This is a direction for future work.

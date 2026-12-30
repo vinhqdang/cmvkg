@@ -1,0 +1,2105 @@
+{
+ "thresholds": {
+  "hamming_candidate": 10,
+  "pearson_verify": 0.95,
+  "top_k": 20
+ },
+ "sets": {
+  "POPE_adversarial_used": 500,
+  "AMBER_used_957": 957
+ },
+ "amber_source_status": "ok",
+ "within_POPE": {
+  "n": 500,
+  "pixel_sha_dup_pairs": 0,
+  "file_sha_dup_pairs": 0,
+  "min_pHash": 12,
+  "min_dHash": 6,
+  "candidate_pairs": 39,
+  "candidate_pairs_verified_r>=0.95": 0,
+  "max_pearson_nonidentical_pairs": 0.8529726266860962
+ },
+ "within_AMBER_all": {
+  "n": 1004,
+  "pixel_sha_dup_pairs": 1,
+  "file_sha_dup_pairs": 1,
+  "min_pHash": 0,
+  "min_dHash": 0,
+  "candidate_pairs": 666,
+  "candidate_pairs_verified_r>=0.95": 2,
+  "max_pearson_nonidentical_pairs": 0.9999998807907104
+ },
+ "within_AMBER_used957": {
+  "n": 957,
+  "pixel_sha_dup_pairs": 1,
+  "file_sha_dup_pairs": 1,
+  "min_pHash": 0,
+  "min_dHash": 0,
+  "candidate_pairs": 646,
+  "candidate_pairs_verified_r>=0.95": 2,
+  "max_pearson_nonidentical_pairs": 0.9999998807907104
+ },
+ "cross_POPE_x_AMBER_used957": {
+  "pairs": 478500,
+  "min_pHash": 12,
+  "min_dHash": 3,
+  "pHash_le10": 0,
+  "dHash_le10": 322,
+  "either_le10": 322,
+  "pixel_sha_matches": 0,
+  "file_sha_matches": 0,
+  "candidates_verified_r>=0.95": 0,
+  "shared_pairs": 0,
+  "median_min_hamming": 26.0,
+  "p1_min_hamming": 16.0
+ },
+ "cross_POPE_x_AMBER_all": {
+  "pairs": 502000,
+  "min_pHash": 12,
+  "min_dHash": 3,
+  "pHash_le10": 0,
+  "dHash_le10": 326,
+  "either_le10": 326,
+  "pixel_sha_matches": 0,
+  "file_sha_matches": 0,
+  "candidates_verified_r>=0.95": 0,
+  "shared_pairs": 0,
+  "median_min_hamming": 26.0,
+  "p1_min_hamming": 16.0
+ },
+ "closest_pairs": {
+  "pHash": [
+   {
+    "POPE": "COCO_val2014_000000201148",
+    "AMBER": "AMBER_398.jpg",
+    "pHash": 12,
+    "dHash": 20,
+    "pearson": 0.6895,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000200583",
+    "AMBER": "AMBER_968.jpg",
+    "pHash": 12,
+    "dHash": 26,
+    "pearson": 0.3025,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000108189",
+    "AMBER": "AMBER_430.jpg",
+    "pHash": 12,
+    "dHash": 22,
+    "pearson": 0.1793,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000308907",
+    "AMBER": "AMBER_443.jpg",
+    "pHash": 12,
+    "dHash": 23,
+    "pearson": 0.5815,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000142056",
+    "AMBER": "AMBER_370.jpg",
+    "pHash": 12,
+    "dHash": 27,
+    "pearson": 0.0533,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000114710",
+    "AMBER": "AMBER_291.jpg",
+    "pHash": 12,
+    "dHash": 28,
+    "pearson": 0.6186,
+    "pixel_match": false,
+    "amber_in_used957": false,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000478736",
+    "AMBER": "AMBER_284.jpg",
+    "pHash": 12,
+    "dHash": 26,
+    "pearson": 0.8969,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000478736",
+    "AMBER": "AMBER_319.jpg",
+    "pHash": 12,
+    "dHash": 20,
+    "pearson": 0.833,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000354976",
+    "AMBER": "AMBER_60.jpg",
+    "pHash": 12,
+    "dHash": 24,
+    "pearson": 0.3897,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000580294",
+    "AMBER": "AMBER_473.jpg",
+    "pHash": 14,
+    "dHash": 22,
+    "pearson": 0.0777,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000575355",
+    "AMBER": "AMBER_73.jpg",
+    "pHash": 14,
+    "dHash": 26,
+    "pearson": 0.3936,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000262736",
+    "AMBER": "AMBER_834.jpg",
+    "pHash": 14,
+    "dHash": 24,
+    "pearson": 0.3271,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000363908",
+    "AMBER": "AMBER_673.jpg",
+    "pHash": 14,
+    "dHash": 22,
+    "pearson": 0.0441,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000560064",
+    "AMBER": "AMBER_531.jpg",
+    "pHash": 14,
+    "dHash": 22,
+    "pearson": 0.4386,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000033270",
+    "AMBER": "AMBER_103.jpg",
+    "pHash": 14,
+    "dHash": 31,
+    "pearson": 0.3301,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000405740",
+    "AMBER": "AMBER_862.jpg",
+    "pHash": 14,
+    "dHash": 15,
+    "pearson": 0.4344,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000354088",
+    "AMBER": "AMBER_680.jpg",
+    "pHash": 14,
+    "dHash": 27,
+    "pearson": 0.3785,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000200583",
+    "AMBER": "AMBER_652.jpg",
+    "pHash": 14,
+    "dHash": 30,
+    "pearson": 0.2216,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000148766",
+    "AMBER": "AMBER_450.jpg",
+    "pHash": 14,
+    "dHash": 25,
+    "pearson": 0.3331,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000142056",
+    "AMBER": "AMBER_274.jpg",
+    "pHash": 14,
+    "dHash": 32,
+    "pearson": 0.5097,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "pHash"
+   }
+  ],
+  "dHash": [
+   {
+    "POPE": "COCO_val2014_000000100215",
+    "AMBER": "AMBER_756.jpg",
+    "pHash": 34,
+    "dHash": 3,
+    "pearson": 0.3718,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000170077",
+    "AMBER": "AMBER_889.jpg",
+    "pHash": 34,
+    "dHash": 4,
+    "pearson": 0.0526,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000100215",
+    "AMBER": "AMBER_599.jpg",
+    "pHash": 30,
+    "dHash": 4,
+    "pearson": 0.3561,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000100215",
+    "AMBER": "AMBER_734.jpg",
+    "pHash": 34,
+    "dHash": 4,
+    "pearson": 0.2308,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000123570",
+    "AMBER": "AMBER_756.jpg",
+    "pHash": 26,
+    "dHash": 5,
+    "pearson": 0.4566,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000016451",
+    "AMBER": "AMBER_888.jpg",
+    "pHash": 26,
+    "dHash": 5,
+    "pearson": 0.3254,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000574692",
+    "AMBER": "AMBER_667.jpg",
+    "pHash": 26,
+    "dHash": 5,
+    "pearson": 0.4219,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000100215",
+    "AMBER": "AMBER_682.jpg",
+    "pHash": 30,
+    "dHash": 6,
+    "pearson": 0.3708,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000283168",
+    "AMBER": "AMBER_599.jpg",
+    "pHash": 30,
+    "dHash": 6,
+    "pearson": 0.2416,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000100215",
+    "AMBER": "AMBER_206.jpg",
+    "pHash": 28,
+    "dHash": 6,
+    "pearson": 0.3492,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000123570",
+    "AMBER": "AMBER_594.jpg",
+    "pHash": 22,
+    "dHash": 6,
+    "pearson": 0.3342,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000170077",
+    "AMBER": "AMBER_888.jpg",
+    "pHash": 26,
+    "dHash": 6,
+    "pearson": 0.062,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000102906",
+    "AMBER": "AMBER_889.jpg",
+    "pHash": 26,
+    "dHash": 6,
+    "pearson": 0.4607,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000314992",
+    "AMBER": "AMBER_848.jpg",
+    "pHash": 30,
+    "dHash": 6,
+    "pearson": 0.2644,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000170077",
+    "AMBER": "AMBER_226.jpg",
+    "pHash": 24,
+    "dHash": 6,
+    "pearson": 0.6683,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000574692",
+    "AMBER": "AMBER_226.jpg",
+    "pHash": 22,
+    "dHash": 6,
+    "pearson": 0.4224,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000574692",
+    "AMBER": "AMBER_734.jpg",
+    "pHash": 26,
+    "dHash": 6,
+    "pearson": 0.4538,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000541783",
+    "AMBER": "AMBER_734.jpg",
+    "pHash": 24,
+    "dHash": 6,
+    "pearson": 0.3642,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000102906",
+    "AMBER": "AMBER_888.jpg",
+    "pHash": 26,
+    "dHash": 7,
+    "pearson": 0.3669,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   },
+   {
+    "POPE": "COCO_val2014_000000123570",
+    "AMBER": "AMBER_206.jpg",
+    "pHash": 30,
+    "dHash": 7,
+    "pearson": 0.4037,
+    "pixel_match": false,
+    "amber_in_used957": true,
+    "ranked_by": "dHash"
+   }
+  ]
+ },
+ "shared_images": [],
+ "control": {
+  "reencode_50pct_jpeg_q60": {
+   "n": 100,
+   "recall_pHash_or_dHash_le10": 1.0,
+   "recall_pHash_le10": 1.0,
+   "recall_dHash_le10": 1.0,
+   "median_min_distance": 0.0,
+   "max_min_distance": 0,
+   "false_candidates_vs_other_POPE": 3,
+   "pearson_median": 0.9999
+  },
+  "crop_2.5pct_each_edge": {
+   "n": 100,
+   "recall_pHash_or_dHash_le10": 0.99,
+   "recall_pHash_le10": 0.99,
+   "recall_dHash_le10": 0.98,
+   "median_min_distance": 3.0,
+   "max_min_distance": 11,
+   "false_candidates_vs_other_POPE": 4,
+   "pearson_median": 0.89215
+  }
+ },
+ "control_rows": {
+  "reencode_50pct_jpeg_q60": [
+   {
+    "name": "COCO_val2014_000000003845",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000006033",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000007320",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000011241",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000015338",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000016775",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000017708",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000018918",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000032610",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000040361",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000044520",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000044801",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9996,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000049473",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9996,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000054025",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000076416",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000084447",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9997,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000097994",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 1.0,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000102439",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000149592",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000155131",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000157084",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000159969",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000170365",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9993,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000172342",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000183965",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000184338",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000199940",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000205729",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000211674",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000214421",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000219622",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9996,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000227204",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000230175",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000233521",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000235203",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000236370",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000239130",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000239773",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000244455",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000252135",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000262736",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000264155",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000265472",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 1
+   },
+   {
+    "name": "COCO_val2014_000000270609",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 1
+   },
+   {
+    "name": "COCO_val2014_000000287305",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000288639",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000295377",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000298633",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000303652",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000303971",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000308907",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000311327",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000312406",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000318209",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000325347",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9995,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000328301",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000332908",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000333237",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000346707",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9993,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000353096",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9997,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000353180",
+    "pHash": 0,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000360600",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000365822",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000372009",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9997,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000375909",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000377951",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000381195",
+    "pHash": 2,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000382617",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000384040",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000390157",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000394535",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000397705",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000405205",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000407386",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000418471",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000429706",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000429913",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9995,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000430052",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000437347",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000443240",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000446651",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000459680",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000463542",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9997,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000465418",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000470699",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9996,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000474741",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000493753",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000500257",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000511341",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000511622",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000514248",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9996,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000521643",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000524979",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9998,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000526368",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000528905",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9997,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000534516",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000534942",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 1.0,
+    "other_POPE_candidates": 1
+   },
+   {
+    "name": "COCO_val2014_000000538054",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000554002",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000557016",
+    "pHash": 0,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9999,
+    "other_POPE_candidates": 0
+   }
+  ],
+  "crop_2.5pct_each_edge": [
+   {
+    "name": "COCO_val2014_000000003845",
+    "pHash": 8,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8539,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000006033",
+    "pHash": 8,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8875,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000007320",
+    "pHash": 4,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.8871,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000011241",
+    "pHash": 4,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.944,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000015338",
+    "pHash": 8,
+    "dHash": 8,
+    "recovered": true,
+    "pearson": 0.8945,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000016775",
+    "pHash": 4,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.9252,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000017708",
+    "pHash": 6,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.7453,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000018918",
+    "pHash": 4,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.9084,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000032610",
+    "pHash": 4,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.8336,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000040361",
+    "pHash": 6,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.9319,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000044520",
+    "pHash": 6,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9518,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000044801",
+    "pHash": 6,
+    "dHash": 9,
+    "recovered": true,
+    "pearson": 0.7992,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000049473",
+    "pHash": 4,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9657,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000054025",
+    "pHash": 4,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.8221,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000076416",
+    "pHash": 6,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.8693,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000084447",
+    "pHash": 4,
+    "dHash": 7,
+    "recovered": true,
+    "pearson": 0.763,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000097994",
+    "pHash": 4,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9634,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000102439",
+    "pHash": 0,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.9691,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000149592",
+    "pHash": 6,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.8607,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000155131",
+    "pHash": 4,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8937,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000157084",
+    "pHash": 2,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.9289,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000159969",
+    "pHash": 2,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.9798,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000170365",
+    "pHash": 12,
+    "dHash": 11,
+    "recovered": false,
+    "pearson": 0.7574,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000172342",
+    "pHash": 6,
+    "dHash": 7,
+    "recovered": true,
+    "pearson": 0.8239,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000183965",
+    "pHash": 4,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.9171,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000184338",
+    "pHash": 8,
+    "dHash": 8,
+    "recovered": true,
+    "pearson": 0.8584,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000199940",
+    "pHash": 4,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.9345,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000205729",
+    "pHash": 2,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.9229,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000211674",
+    "pHash": 6,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.9497,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000214421",
+    "pHash": 8,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.9704,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000219622",
+    "pHash": 2,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.8542,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000227204",
+    "pHash": 2,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8848,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000230175",
+    "pHash": 4,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.9168,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000233521",
+    "pHash": 4,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.9106,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000235203",
+    "pHash": 4,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.9076,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000236370",
+    "pHash": 4,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.8823,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000239130",
+    "pHash": 4,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.9328,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000239773",
+    "pHash": 2,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9244,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000244455",
+    "pHash": 2,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.7603,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000252135",
+    "pHash": 0,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9118,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000262736",
+    "pHash": 6,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.8909,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000264155",
+    "pHash": 8,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.8892,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000265472",
+    "pHash": 2,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.9488,
+    "other_POPE_candidates": 4
+   },
+   {
+    "name": "COCO_val2014_000000270609",
+    "pHash": 4,
+    "dHash": 7,
+    "recovered": true,
+    "pearson": 0.906,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000287305",
+    "pHash": 4,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8607,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000288639",
+    "pHash": 4,
+    "dHash": 10,
+    "recovered": true,
+    "pearson": 0.947,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000295377",
+    "pHash": 6,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.9149,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000298633",
+    "pHash": 4,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.84,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000303652",
+    "pHash": 4,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8717,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000303971",
+    "pHash": 6,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.8648,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000308907",
+    "pHash": 6,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8751,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000311327",
+    "pHash": 2,
+    "dHash": 7,
+    "recovered": true,
+    "pearson": 0.9659,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000312406",
+    "pHash": 4,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.9547,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000318209",
+    "pHash": 10,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.8713,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000325347",
+    "pHash": 4,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.8084,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000328301",
+    "pHash": 4,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8874,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000332908",
+    "pHash": 10,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8815,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000333237",
+    "pHash": 8,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8767,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000346707",
+    "pHash": 6,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.9018,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000353096",
+    "pHash": 4,
+    "dHash": 7,
+    "recovered": true,
+    "pearson": 0.8651,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000353180",
+    "pHash": 6,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8798,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000360600",
+    "pHash": 6,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.8401,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000365822",
+    "pHash": 2,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.8952,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000372009",
+    "pHash": 6,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8944,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000375909",
+    "pHash": 4,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.9442,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000377951",
+    "pHash": 0,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.9209,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000381195",
+    "pHash": 6,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.8772,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000382617",
+    "pHash": 6,
+    "dHash": 7,
+    "recovered": true,
+    "pearson": 0.8457,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000384040",
+    "pHash": 6,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.8939,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000390157",
+    "pHash": 2,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8934,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000394535",
+    "pHash": 4,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.9199,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000397705",
+    "pHash": 2,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.8684,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000405205",
+    "pHash": 4,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8323,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000407386",
+    "pHash": 0,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.9737,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000418471",
+    "pHash": 6,
+    "dHash": 11,
+    "recovered": true,
+    "pearson": 0.8077,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000429706",
+    "pHash": 6,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8079,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000429913",
+    "pHash": 10,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.8142,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000430052",
+    "pHash": 4,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9865,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000437347",
+    "pHash": 4,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.8687,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000443240",
+    "pHash": 2,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8884,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000446651",
+    "pHash": 2,
+    "dHash": 7,
+    "recovered": true,
+    "pearson": 0.8941,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000459680",
+    "pHash": 4,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.9122,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000463542",
+    "pHash": 4,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.7978,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000465418",
+    "pHash": 6,
+    "dHash": 0,
+    "recovered": true,
+    "pearson": 0.8563,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000470699",
+    "pHash": 0,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.9046,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000474741",
+    "pHash": 2,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.9337,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000493753",
+    "pHash": 6,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.9142,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000500257",
+    "pHash": 4,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9485,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000511341",
+    "pHash": 4,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.8281,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000511622",
+    "pHash": 4,
+    "dHash": 4,
+    "recovered": true,
+    "pearson": 0.9262,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000514248",
+    "pHash": 8,
+    "dHash": 7,
+    "recovered": true,
+    "pearson": 0.8453,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000521643",
+    "pHash": 4,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.8547,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000524979",
+    "pHash": 2,
+    "dHash": 5,
+    "recovered": true,
+    "pearson": 0.7769,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000526368",
+    "pHash": 6,
+    "dHash": 1,
+    "recovered": true,
+    "pearson": 0.9136,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000528905",
+    "pHash": 4,
+    "dHash": 2,
+    "recovered": true,
+    "pearson": 0.857,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000534516",
+    "pHash": 6,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.932,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000534942",
+    "pHash": 8,
+    "dHash": 8,
+    "recovered": true,
+    "pearson": 0.9365,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000538054",
+    "pHash": 2,
+    "dHash": 3,
+    "recovered": true,
+    "pearson": 0.9009,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000554002",
+    "pHash": 6,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.8137,
+    "other_POPE_candidates": 0
+   },
+   {
+    "name": "COCO_val2014_000000557016",
+    "pHash": 6,
+    "dHash": 6,
+    "recovered": true,
+    "pearson": 0.8889,
+    "other_POPE_candidates": 0
+   }
+  ]
+ }
+}

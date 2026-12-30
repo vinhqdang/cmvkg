@@ -1,0 +1,5 @@
+A repair-and-certify selective predictor with a finite-sample risk guarantee
+Calibration uses one randomly selected question per image
+On COCO at 10% risk, repair cuts abstention by 31 to 56% across four models
+Answer substitution adds coverage beyond detector confirmation in all four models
+Caption repair lowers false mentions overall but adds some downstream

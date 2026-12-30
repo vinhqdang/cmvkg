@@ -1,0 +1,205 @@
+\section{Certified-correction risk control}
+\label{sec:method}
+
+\subsection{The policy family}
+
+Fix a gate value $g$ and a descending grid of acceptance thresholds $t_1>\dots>t_M$ on the
+channel-1 score. Policy $\pi_j$ acts as
+\begin{equation}
+\pi_j(x)=
+\begin{cases}
+\textsc{accept}\ \hat a(x), & s(x)\ge t_j,\\
+\textsc{repair with}\ b(x), & s(x)<t_j\ \text{and}\ m(x)\ge g,\\
+\textsc{abstain}, & \text{otherwise.}
+\end{cases}
+\label{eq:policy}
+\end{equation}
+Figure~\ref{fig:method} shows the induced partition of the $(s,m)$ plane. The emitted set of $\pi_j$
+is the accepted set together with the repaired set, and an emitted error is a wrong accepted answer
+or a wrong channel-2 answer: with $A_j=\{s\ge t_j\}$ and $R_j=\{s<t_j,\ m\ge g\}$,
+\begin{equation}
+W_j=\ind{X\in A_j}(1-Y)+\ind{X\in R_j}(1-Y^{(2)}).
+\label{eq:err}
+\end{equation}
+Because $g$ does not depend on $j$, the emitted set $A_j\cup\{m\ge g\}$ grows as $t_j$ falls.
+Filtering is the case $g=\infty$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{fig_method.png}
+\caption{The $(s,m)$ plane under policy \eqref{eq:policy}. The acceptance threshold moves along the
+sequence; the repair gate is fixed, so the accepted region grows while the repair region shrinks.}
+\label{fig:method}
+\end{figure}
+
+\subsection{How thresholds and gate are fixed}
+\label{sec:fixing}
+
+Both are values, and both are computed from the fit fold, which is disjoint from the calibration
+fold and from the test fold.
+\begin{itemize}
+\item \emph{Score grid.} The channel-1 model is fitted on the fit fold. Its out-of-fold scores on
+  that fold (image-grouped five-fold cross-fitting inside the fit fold) define the grid
+  $t_j=Q_{1-\lambda_j}$ of their empirical distribution, with $\lambda_1<\dots<\lambda_{40}=1$
+  equally spaced. Using out-of-fold scores keeps the quantile-to-value map faithful to
+  out-of-sample behaviour; an in-sample fit is mildly overconfident on its own data.
+\item \emph{Start.} The first hypothesis is where $c\,k_{\mathrm{start}}(e_0)$ items are expected
+  to be emitted, $\lambda_1=\min\{0.9,\max\{0.05,\,c\,k_{\mathrm{start}}(e_0)/n_{\mathrm{cal}}\}\}$,
+  with $k_{\mathrm{start}}(e_0)=\min\{k:U(e_0,k;\delta)\le\alpha\}$ the smallest emitted count at
+  which $e_0$ observed errors still certify the target (Lemma~\ref{lem:kstart}). The default is
+  $e_0=1$, $c=1.5$: start where one error can be tolerated, with half as much again as headroom for
+  fold-to-fold variation in $K$. The start is computed from $\alpha$, $\delta$ and $n_{\mathrm{cal}}$
+  alone, before any calibration label is inspected; \S\ref{sec:start} ablates it.
+\item \emph{Repair gate.} Let $\mathcal D_{\mathrm{ground}}$ be the fit-fold items for which the detector returned a value. Then $g=Q_{1-q}\{m_i:i\in\mathcal D_{\mathrm{ground}}\}$, and $g=+\infty$ (no repair) for filtering or when $\mathcal D_{\mathrm{ground}}$ is empty. Three ways of fixing
+  $q$ keep the guarantee: (a) \emph{external}: $q$ is chosen once on independent data (a different benchmark, or separate development images) by
+  running the same procedure there and keeping the candidate (filtering, or $q\in\{0.05,0.10,0.25,0.50\}$)
+  that certifies the most coverage; (b) \emph{fit-fold}: the same choice is made inside each split on the fit
+  fold alone; (c) \emph{union}: three gates $\{0.05,0.10,0.25\}$ are each certified at $\delta/3$ and
+  the certified policy with the largest calibration coverage is emitted.
+\end{itemize}
+Algorithm~\ref{alg:ccrc} states the procedure for a single gate, (a) or (b). The union variant (c) runs its calibration loop once per gate, each time with $U(V,K;\delta/|\mathcal Q|)$ and its own $\hat\jmath$, and then chooses among the policies that were certified (Corollary~\ref{cor:union}).
+
+\subsection{Validity}
+\label{sec:validity}
+
+\begin{theorem}[CCRC validity]
+\label{thm:validity}
+Under Assumptions~\ref{ass:iid} and~\ref{ass:family}, let $\hat\jmath$ be the last index passed by the
+fixed-sequence test that proceeds through $j=1,2,\dots$ while $U(V_j,K_j;\delta)\le\alpha$ on the
+calibration sample and stops at the first failure ($\hat\jmath=0$ if the first test fails, in which
+case nothing is emitted). Then
+\[
+\Pr\bigl[\Risk(\pi_{\hat\jmath})\le\alpha\bigr]\ \ge\ 1-\delta,
+\]
+where the probability is over the calibration sample, conditional on the fit data.
+\end{theorem}
+
+\begin{proof}
+Condition on the fit data, so the policies are fixed. For policy $j$ let $K_j=\sum_i\emit_j(X_i)$ and
+$V_j=\sum_iW_j(Z_i)$, and consider $H_j:\Risk(\pi_j)>\alpha$. Emission is a function of $X$ alone.
+By Assumption~\ref{ass:iid} the units are independent, so conditional on the set of emitted units
+(equivalently, on the emission pattern), the emitted units are i.i.d.\ draws from $P(\cdot\mid\emit_j=1)$
+and each has error indicator $W_j\sim\mathrm{Bernoulli}(\Risk(\pi_j))$, independently across units.
+Hence $V_j\mid\{K_j=k\}\sim\mathrm{Bin}(k,\Risk(\pi_j))$, and by construction of the
+Clopper--Pearson bound, $\Pr[U(V_j,K_j;\delta)\le\alpha\mid K_j=k]\le\delta$ whenever
+$\Risk(\pi_j)>\alpha$ and $k\ge1$; for $k=0$ the bound is $1>\alpha$. So $\phi_j=\ind{U\le\alpha}$ is a
+level-$\delta$ test of $H_j$.
+
+Let $j_0=\min\{j:H_j\text{ is true}\}$, if it exists. The sequence reaches an index $\ge j_0$ only if $H_{j_0}$
+is rejected, an event of probability at most $\delta$. On the complement, $\hat\jmath<j_0$, so every
+index the procedure can return has $\Risk(\pi_{\hat\jmath})\le\alpha$. If no $H_j$ is true the claim is
+trivial, and $\hat\jmath=0$ emits nothing and has risk $0$ by convention.
+\end{proof}
+
+The proof uses neither monotonicity of the risk along the sequence nor nesting of the emitted sets;
+nesting is what makes ``the last index that passed'' a coverage-maximising return. It also does not
+use whether $W_j$ refers to the model's answer or to channel 2's, which is why Proposition~\ref{prop:floor}
+does not bind: its premise restricts the action space, and the certificate never refers to it.
+
+\paragraph{Relation to Learn-then-Test}\label{par:ltt}
+The testing step is Learn-then-Test \citep{angelopoulos2021ltt} with fixed-sequence testing, and Theorem~\ref{thm:validity} is an instance of it. That framework takes a family of configurations and a loss
+and returns configurations whose risk is controlled; what the configurations do is left open. What is specific here is the application. Each configuration is a policy that may emit the answer of a second predictor, the loss
+$W_j$ is the error of whichever answer is emitted, and the controlled quantity is an error rate among emitted answers, a ratio whose denominator depends on the policy, for which conditioning on the emission pattern gives an exact binomial test. The
+consequence, that the abstention floor of Proposition~\ref{prop:floor} no longer applies, comes from the action space and not from the test.
+
+\begin{corollary}[Gate fixed on other data, or chosen on the fit fold]
+\label{cor:gate}
+If $g$ is a constant, is computed from external data independent of the calibration sample, or is
+computed from the fit data (including by a selection rule applied to the fit data alone), the policy
+family satisfies Assumption~\ref{ass:family} and Theorem~\ref{thm:validity} holds at the full level
+$\delta$.
+\end{corollary}
+
+\begin{corollary}[Union over a pre-specified set of gates]
+\label{cor:union}
+Let $\mathcal Q$ be a finite set of gate values fixed in advance. Run the fixed-sequence test for each at
+level $\delta/|\mathcal Q|$ and emit any certified policy, chosen by any rule that may use the calibration
+sample. Then the emitted policy has risk at most $\alpha$ with probability at least $1-\delta$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:validity} each family fails with probability at most $\delta/|\mathcal Q|$; on the
+complement of the union of these events every certified policy is compliant.
+\end{proof}
+
+Corollary~\ref{cor:gate} excludes gate selection using calibration outcomes. Corollary~\ref{cor:union} permits such selection within a pre-specified family after simultaneous error control. Neither result justifies unrestricted exploration of gates on the calibration sample followed by certification at the unadjusted level. Appendix Table~\ref{tab:audit} reports the fixed gate $q=0.10$, which was selected in exploratory runs on these benchmarks, as an
+\emph{uncertified} reference arm.
+
+\begin{lemma}[Minimal certifiable emitted set]
+\label{lem:kstart}
+$U(0,k;\delta)=1-\delta^{1/k}$, so $e_0=0$ errors certify $\alpha$ iff
+$k\ge k_{\mathrm{start}}(0)=\lceil\ln\delta/\ln(1-\alpha)\rceil$, which is $22$ at $\alpha=\delta=0.10$.
+For $e_0\ge1$, $k_{\mathrm{start}}(e_0)$ is the smallest $k$ with $\Pr[\mathrm{Bin}(k,\alpha)\le e_0]\le\delta$;
+at $\alpha=\delta=0.10$ it is $38,52,65$ for $e_0=1,2,3$, and at $\delta/3$ it is $33,51,66,81$ for $e_0=0,\dots,3$.
+\end{lemma}
+\begin{proof}
+$\Pr[\mathrm{Bin}(k,p)\le e_0]$ is decreasing in $p$ and equals $\delta$ at $p=U(e_0,k;\delta)$, so
+$U(e_0,k;\delta)\le\alpha$ iff $\Pr[\mathrm{Bin}(k,\alpha)\le e_0]\le\delta$. For $e_0=0$ this is
+$(1-\alpha)^k\le\delta$.
+\end{proof}
+
+Starting at $e_0=0$ makes the procedure vulnerable to a single error whenever the realised first emitted set contains fewer than $k_{\mathrm{start}}(1)$ items. A start
+at $e_0\ge1$ reduces this sensitivity but places the first hypothesis at a more
+permissive threshold, which a weak score may fail for a different reason. \S\ref{sec:start} reports the range.
+
+\subsection{Clustered units}
+\label{sec:clusters}
+
+When an image carries several questions, the item is not an i.i.d.\ unit; the image is. Let image $I$ carry $N_I$ questions and let
+$\bar\emit_I(\pi)$ and $\bar W_I(\pi)$ be the averages of $\emit_\pi$ and $W_\pi$ over them. Two population risks can be meant:
+\begin{equation}
+\Risk_{\mathrm{img}}(\pi)=\frac{\E[\bar W_I(\pi)]}{\E[\bar\emit_I(\pi)]},\qquad
+\Risk_{\mathrm{qst}}(\pi)=\frac{\E[N_I\,\bar W_I(\pi)]}{\E[N_I\,\bar\emit_I(\pi)]}.
+\label{eq:weight}
+\end{equation}
+$\Risk_{\mathrm{img}}$ weights images equally, $\Risk_{\mathrm{qst}}$ weights questions equally, and they coincide when $N_I$ is constant, as in POPE ($N_I=6$), but not in general
+on AMBER, where $N_I$ ranges from $1$ to 10 in our sample. Distribution-free inference with such hierarchical data is studied by Lee et al.\ \citep{lee2026hierarchical}, whose premise we share: groups are exchangeable, observations within a group are not
+exchangeable with observations from other groups. Four calibration samples are relevant here.
+
+\emph{One question per image.}\label{par:onequestion} Drawing one question per image, uniformly at random, removes within-image dependence from the calibration sample. Under the assumption that images are independently sampled from the target population, the resulting units satisfy Assumption~\ref{ass:iid}, Theorem~\ref{thm:validity} applies as stated, and the controlled risk is
+$\Risk_{\mathrm{img}}$. The draw does not by itself make the images independent. This is our primary analysis (\S\ref{sec:main}).
+
+\emph{One question per image, size-weighted.} Keep image $I$ with probability $N_I/N_{\max}$ and draw one question from each kept image. For a fixed upper bound $N_{\max}\ge N_I$ specified independently of calibration, the retained observations are, conditional on their number, independent draws from the question-weighted distribution, and Theorem~\ref{thm:validity} applied at the realised sample size controls $\Risk_{\mathrm{qst}}$, at the price of fewer units. The threshold grid is built from the number of units expected from the fit fold. In the AMBER experiment we used the observed maximum of ten questions per image. Because this quantity was derived from the benchmark, we report the size-weighted analysis as an exploratory assessment of the coverage cost of targeting question-weighted risk, and we do not claim a finite-sample guarantee for this implementation.
+
+\emph{All questions, image-level test.} All questions can be used while the image stays the unit, by replacing the binomial test.
+
+\begin{proposition}[Image-level test]
+\label{prop:cluster}
+For a fixed policy $\pi$ let $D_i=\bar W_{I_i}(\pi)-\alpha\,\bar\emit_{I_i}(\pi)$ for i.i.d.\ images $I_1,\dots,I_n$, let $0<\eta_1<\dots<\eta_B<1/(1-\alpha)$ be constants, and let
+$M_t=\frac1B\sum_{b}\prod_{i\le t}(1-\eta_bD_i)$. Rejecting when $\max_{t\le n}M_t\ge1/\delta$ is a level-$\delta$ test of $H:\Risk_{\mathrm{img}}(\pi)\ge\alpha$. Using it in place of
+the Clopper--Pearson test in Theorem~\ref{thm:validity} gives $\Pr[\Risk_{\mathrm{img}}(\pi_{\hat\jmath})\le\alpha]\ge1-\delta$ under any dependence within images.
+\end{proposition}
+\begin{proof}
+Under the null hypothesis $\Risk_{\mathrm{img}}(\pi)\ge\alpha$, we have $\E[D_i]\ge0$. Since $D_i\le1-\alpha$, every factor $1-\eta_bD_i$ is positive, and under $H$ its mean is at most $1$; the factors are independent, so each product, and hence $M_t$, is a nonnegative supermartingale with
+$M_0=1$. Ville's inequality gives $\Pr[\max_tM_t\ge1/\delta]\le\delta$. The fixed-sequence argument in the proof of Theorem~\ref{thm:validity} uses only that each test has level $\delta$.
+\end{proof}
+This is a betting test in the sense of \citep{waudbysmith2024}; we use $B=20$ equally spaced values up to $0.95/(1-\alpha)$. It is used here for power.
+
+\emph{All questions, item-level.} Pooling all questions in the Clopper--Pearson test treats them as independent. Within-image dependence can invalidate the conditional binomial model for emitted errors. Positive dependence may increase the variability of the error count and lead to anti-conservative calibration; the size of the effect depends on the joint distribution of errors, scores and emission decisions, and \S\ref{sec:validity-audit} investigates it empirically. \emph{Theorem~\ref{thm:validity} does not cover this calibration sample.} We keep it as a secondary analysis, because it shows what the mechanism does with
+more calibration data, and we say so wherever it is used. \S\ref{sec:protocol} reports the correlation of the model's errors in the data.
+
+\subsection{The rank-indexed variant}
+\label{sec:rank}
+
+An implementer who has no pre-specified grid takes thresholds as quantiles of the calibration
+sample itself, $t_j=Q_{1-\lambda_j}(s_{\mathrm{cal}})$, and a repair gate $g=Q_{1-q}(m_{\mathrm{cal}})$. For filtering with deterministic tie-breaking, rank-based selection fixes the number of accepted items. With repair, the total emitted count also depends on the overlap between the acceptance and repair regions. In either case, calibration-dependent thresholds couple the selection decisions across observations, so the conditional binomial argument of Theorem~\ref{thm:validity} no longer applies directly.
+We treat this variant as the conventional baseline and quantify its behaviour in
+\S\ref{sec:ladder} and \S\ref{sec:validity-audit}, without claiming a theorem for it.
+
+\begin{algorithm}[t]
+\caption{CCRC with an external or fit-fold gate. Folds $\mathcal D_{\mathrm{fit}},\mathcal D_{\mathrm{cal}}$ are disjoint and unions of images; $\alpha,\delta,e_0,c$ are fixed in advance; $m_i=-1$ when the detector returned no value.}
+\label{alg:ccrc}
+\begin{algorithmic}[1]
+\State \textbf{if} images carry several questions \textbf{then} keep one question, drawn uniformly at random, per image of $\mathcal D_{\mathrm{cal}}$
+\State fit $s$ on $\mathcal D_{\mathrm{fit}}$; compute out-of-fold scores $\tilde s$ on $\mathcal D_{\mathrm{fit}}$
+\State fix the gate fraction $q$ from external data or from $\mathcal D_{\mathrm{fit}}$; $\mathcal D_{\mathrm{ground}}\gets\{i\in\mathcal D_{\mathrm{fit}}:m_i\ge0\}$
+\State \textbf{if} $q=\text{none}$ (filtering) \textbf{or} $\mathcal D_{\mathrm{ground}}=\emptyset$ \textbf{then} $g\gets+\infty$ \textbf{else} $g\gets Q_{1-q}\{m_i:i\in\mathcal D_{\mathrm{ground}}\}$
+\State $\lambda_1\gets\min\{0.9,\max\{0.05,\,c\,k_{\mathrm{start}}(e_0)/|\mathcal D_{\mathrm{cal}}|\}\}$; $t_j\gets Q_{1-\lambda_j}(\tilde s)$, $j=1..M$
+\State $\hat\jmath\gets0$
+\For{$j=1$ \textbf{to} $M$}
+  \State $A\gets\{i\in\mathcal D_{\mathrm{cal}}:s_i\ge t_j\}$, $R\gets\{i\notin A:m_i\ge g\}$; $K\gets|A|+|R|$
+  \State $V\gets\sum_{A}(1-Y_i)+\sum_{R}(1-Y^{(2)}_i)$
+  \If{$K>0$ \textbf{and} $U(V,K;\delta)\le\alpha$} $\hat\jmath\gets j$ \Else\ \textbf{break} \EndIf
+\EndFor
+\State \textbf{deploy:} if $\hat\jmath=0$ abstain everywhere; else accept if $s(x)\ge t_{\hat\jmath}$, repair with $b(x)$ if the detector returned a value and $m(x)\ge g$, abstain otherwise
+\end{algorithmic}
+\end{algorithm}

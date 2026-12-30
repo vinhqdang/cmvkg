@@ -1,0 +1,158 @@
+{
+ "POPE-1500 LLaVA": {
+  "n_items": 1500,
+  "n_images": 250,
+  "items_per_image": 6.0,
+  "n_grounded": 1500,
+  "n_ungrounded": 0,
+  "n_unparsed_object": null,
+  "mu": 0.18066666666666664,
+  "mu_grounded": 0.18066666666666664,
+  "acc_detector_grounded": 0.8313333333333334,
+  "fold_images": [
+   83.0,
+   83.0,
+   84.0
+  ],
+  "fold_items": [
+   498.0,
+   498.0,
+   504.0
+  ],
+  "icc_model_error": -0.039800665252603194,
+  "icc_detector_error": -0.03686641221374044
+ },
+ "POPE-3000 LLaVA": {
+  "n_items": 3000,
+  "n_images": 500,
+  "items_per_image": 6.0,
+  "n_grounded": 3000,
+  "n_ungrounded": 0,
+  "n_unparsed_object": null,
+  "mu": 0.17033333333333334,
+  "mu_grounded": 0.17033333333333334,
+  "acc_detector_grounded": 0.831,
+  "fold_images": [
+   166.0,
+   166.0,
+   168.0
+  ],
+  "fold_items": [
+   996.0,
+   996.0,
+   1008.0
+  ],
+  "icc_model_error": -0.024798181626297787,
+  "icc_detector_error": -0.03408951855010262
+ },
+ "POPE-adv LLaVA": {
+  "n_items": 450,
+  "n_images": 75,
+  "items_per_image": 6.0,
+  "n_grounded": 444,
+  "n_ungrounded": 6,
+  "n_unparsed_object": 6,
+  "mu": 0.17333333333333334,
+  "mu_grounded": 0.17342342342342343,
+  "acc_detector_grounded": 0.8243243243243243,
+  "fold_images": [
+   25.0,
+   25.0,
+   25.0
+  ],
+  "fold_items": [
+   150.0,
+   150.0,
+   150.0
+  ],
+  "icc_model_error": -0.052866508578602325,
+  "icc_detector_error": -0.06947216465647428
+ },
+ "POPE-adv Qwen2-VL": {
+  "n_items": 600,
+  "n_images": 100,
+  "items_per_image": 6.0,
+  "n_grounded": 591,
+  "n_ungrounded": 9,
+  "n_unparsed_object": 9,
+  "mu": 0.1266666666666667,
+  "mu_grounded": 0.12859560067681897,
+  "acc_detector_grounded": 0.8291032148900169,
+  "fold_images": [
+   33.0,
+   33.0,
+   34.0
+  ],
+  "fold_items": [
+   198.0,
+   198.0,
+   204.0
+  ],
+  "icc_model_error": -0.03513677811550147,
+  "icc_detector_error": -0.048424459221117974
+ },
+ "POPE-adv LLaVA+VCD": {
+  "n_items": 600,
+  "n_images": 100,
+  "items_per_image": 6.0,
+  "n_grounded": 591,
+  "n_ungrounded": 9,
+  "n_unparsed_object": 9,
+  "mu": 0.19666666666666666,
+  "mu_grounded": 0.19627749576988152,
+  "acc_detector_grounded": 0.8291032148900169,
+  "fold_images": [
+   33.0,
+   33.0,
+   34.0
+  ],
+  "fold_items": [
+   198.0,
+   198.0,
+   204.0
+  ],
+  "icc_model_error": -0.036634506242905804,
+  "icc_detector_error": -0.048424459221117974
+ },
+ "AMBER(d) LLaVA": {
+  "n_items": 3000,
+  "n_images": 955,
+  "items_per_image": 3.141361256544503,
+  "n_grounded": 1311,
+  "n_ungrounded": 1689,
+  "n_unparsed_object": 1689,
+  "mu": 0.2356666666666667,
+  "mu_grounded": 0.15102974828375282,
+  "acc_detector_grounded": 0.9229595728451564,
+  "fold_images": [
+   318.0,
+   318.0,
+   319.0
+  ],
+  "fold_items": [
+   997.14,
+   998.8,
+   1004.06
+  ],
+  "icc_model_error": -0.005130422867262483,
+  "icc_detector_error": 0.06797877722810927
+ },
+ "_image_overlap": {
+  "POPE-1500 LLaVA & POPE-3000 LLaVA": 250,
+  "POPE-1500 LLaVA & POPE-adv LLaVA": 75,
+  "POPE-1500 LLaVA & POPE-adv Qwen2-VL": 100,
+  "POPE-1500 LLaVA & POPE-adv LLaVA+VCD": 100,
+  "POPE-1500 LLaVA & AMBER(d) LLaVA": 0,
+  "POPE-3000 LLaVA & POPE-adv LLaVA": 75,
+  "POPE-3000 LLaVA & POPE-adv Qwen2-VL": 100,
+  "POPE-3000 LLaVA & POPE-adv LLaVA+VCD": 100,
+  "POPE-3000 LLaVA & AMBER(d) LLaVA": 0,
+  "POPE-adv LLaVA & POPE-adv Qwen2-VL": 75,
+  "POPE-adv LLaVA & POPE-adv LLaVA+VCD": 75,
+  "POPE-adv LLaVA & AMBER(d) LLaVA": 0,
+  "POPE-adv Qwen2-VL & POPE-adv LLaVA+VCD": 100,
+  "POPE-adv Qwen2-VL & AMBER(d) LLaVA": 0,
+  "POPE-adv LLaVA+VCD & AMBER(d) LLaVA": 0
+ },
+ "_unique_images_total": 1455
+}

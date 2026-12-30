@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,amsmath,xcolor,hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.6em}
+\newcommand{\rc}[1]{\par\medskip{\color{blue!55!black}\itshape #1}\par}
+\begin{document}
+{\large\bfseries Response to the reviewer}
+
+\textbf{Manuscript:} ARRAY-D-26-08345\\
+\textbf{Title:} Certified Correction of Object Hallucinations in Vision--Language Models: Guarantees, Gains and Failure Modes under a Pre-specified Protocol\\
+\textbf{Journal:} Array
+
+Dear Editor, dear Reviewer,
+
+Thank you for the careful reading. The two main concerns were justified, and acting on them changed what the paper claims:
+
+\begin{itemize}\setlength\itemsep{0.2em}
+\item With one question per image and 1,000 COCO calibration images, CCRC adds $6.1$ points of coverage to filtering for LLaVA-1.5 and $3.9$ for Qwen2-VL at $\alpha=0.10$. A detector that only confirms obtains $2.9$ and $1.7$ of these points, and substitution adds $3.1$ and $2.1$.
+\item On POPE and AMBER the number of images limits the same analysis. The change is $+1.4$ to $+2.2$ points on the cells with at least 83 calibration images, with one loss of $3.1$ points (AMBER, $\alpha=0.10$), and the three smallest cells abort on 74--99\% of splits.
+\item The originally reported range was $+0.8$ to $+7.3$ percentage points. After correcting the detector queries and rerunning the analyses, the corresponding pooled estimates range from $+0.8$ to $+7.2$ points. They are now a secondary analysis, described as not covered by the theorem.
+\item The statement that mid-caption repair increases hallucination has been corrected. Over the full caption, repair lowers the number of false mentions by $0.79$ on average.
+\end{itemize}
+
+Reviewer comments are quoted in full in blue italics. Section, table and page numbers refer to the revised manuscript; a version with marked changes is included.
+
+\section*{Comment 1: main evaluation and theorem}
+\rc{Make the main evaluation match the theorem. Theorem 1 assumes independent calibration items, but Table 3 uses several questions per image. Keeping images in separate folds prevents overlap between folds; it does not make questions within an image independent. Please repeat the main comparison with one randomly selected question per image, as in the simulation, and report coverage and abort rates.}
+
+Thank you for this suggestion. We agree, and \textbf{this comparison is now the primary analysis} (Section~6.1, p.~25; Tables~4 and~7). Each split draws one question uniformly at random from each calibration image, and the external gate is re-chosen with the same calibrator at the target's number of images. AMBER is the exception: its development benchmark provides only 500 images, giving 166 calibration images compared with 318 on the target, which Section~5 reports. Coverage in \%, abort rate in parentheses:
+
+\begin{center}\footnotesize
+\begin{tabular}{lcrcccc}\toprule
+Setting & $\alpha$ & units & Filter & Confirm only & CCRC & CCRC $-$ filter [95\% CI]\\\midrule
+POPE-1500, LLaVA & 0.10 & 83 & 13.3 (82) & 13.4 (82) & 14.9 (81) & +1.6 [+0.0, +7.3]\\
+POPE-1500, LLaVA & 0.15 & 83 & 61.8 (15) & 62.6 (14) & 63.6 (14) & +1.8 [+0.4, +7.1]\\
+POPE-3000, LLaVA & 0.10 & 166 & 53.1 (20) & 54.0 (18) & 54.9 (18) & +1.7 [+0.3, +6.5]\\
+POPE-3000, LLaVA & 0.15 & 166 & 80.8 (2) & 81.5 (2) & 82.3 (1) & +1.4 [+0.3, +5.0]\\
+POPE-adv, LLaVA & 0.10 & 25 & 0.7 (99) & 1.4 (98) & 1.9 (98) & +1.2 [+0.0, +5.0]\\
+POPE-adv, LLaVA & 0.15 & 25 & 3.1 (97) & 3.1 (97) & 3.4 (96) & +0.3 [$-$4.6, +9.7]\\
+POPE-adv, Qwen2-VL & 0.10 & 33 & 5.3 (94) & 5.3 (94) & 5.3 (94) & +0.0 [+0.0, +0.0]\\
+POPE-adv, Qwen2-VL & 0.15 & 33 & 24.1 (74) & 24.5 (74) & 24.5 (74) & +0.3 [+0.0, +5.0]\\
+POPE-adv, LLaVA+VCD & 0.10 & 33 & 1.4 (98) & 1.4 (98) & 1.4 (98) & +0.0 [+0.0, +0.0]\\
+POPE-adv, LLaVA+VCD & 0.15 & 33 & 7.7 (92) & 7.7 (92) & 7.8 (92) & +0.0 [+0.0, +0.1]\\
+AMBER(d), LLaVA & 0.10 & 318 & 62.0 (0) & 59.5 (6) & 58.9 (9) & $-$3.1 [$-$22.8, +4.2]\\
+AMBER(d), LLaVA & 0.15 & 318 & 73.8 (0) & 74.5 ($<$1) & 76.0 (2) & +2.2 [$-$11.0, +5.2]\\
+\bottomrule\end{tabular}
+\end{center}
+
+The bootstrap interval of the gain lies above zero in three of the twelve combinations (POPE-1500, LLaVA at $\alpha=0.15$; POPE-3000, LLaVA at both targets); both AMBER intervals include zero. These benchmarks leave only 25 to 318 calibration units. We therefore ran the same comparison on 6,000 further COCO images with one question each, none of them used in POPE. Half of the images serve only to choose the gate; the other half give 1,000 calibration images per split. The questions and the analysis plan were pushed to the public repository before any model output on these images was computed:
+
+\begin{center}\footnotesize
+\begin{tabular}{lcccccc}\toprule
+Model & $\alpha$ & Filter & Confirm only & CCRC & CCRC $-$ filter [95\% CI] & CCRC $-$ confirm [95\% CI]\\\midrule
+LLaVA-1.5-7B & 0.10 & 85.6 (0) & 88.5 (0) & 91.6 (0) & +6.1 [+4.5, +7.5] & +3.1 [+2.1, +3.9]\\
+LLaVA-1.5-7B & 0.15 & 96.3 (0) & 96.8 (0) & 97.4 (0) & +1.1 [+0.4, +2.6] & +0.6 [+0.2, +1.5]\\
+Qwen2-VL-2B & 0.10 & 92.0 (0) & 93.7 (0) & 95.8 (0) & +3.9 [+2.5, +8.7] & +2.1 [+1.2, +2.9]\\
+Qwen2-VL-2B & 0.15 & 99.6 ($<$1) & 99.9 (0) & 99.9 (0) & +0.3 [+0.0, +6.2] & +0.1 [+0.0, +0.3]\\
+\bottomrule\end{tabular}
+\end{center}
+
+No split aborted, except for Qwen2-VL filtering at $\alpha=0.15$, where one of the 400 splits aborted.
+
+Drawing one question per image removes the dependence within images. That the images themselves are independent draws from the target population remains an assumption, and the paper now says so (Section~4.4, p.~17). The guarantee is also not conditional on certification: exceedance rates are now computed over all splits with aborts counted as compliant, and the text explains why the rate among certified splits can be high when certification is rare (Section~5, p.~24). The original pooled analysis is kept as a secondary one (Table~10), and a known-population simulation (Table~14) finds an exceedance of up to 0.111 for pooled questions against at most 0.058 with one question per image (target 0.10).
+
+\rc{For AMBER, clarify whether the target risk weights images equally or weights questions equally, since images have different numbers of questions.}
+
+Thank you for pointing out this ambiguity. One question per image targets the risk that weights \textbf{images equally}. The original analysis targeted the risk that weights \textbf{questions equally}. The two coincide on POPE (six questions per image) and differ on AMBER (1 to 10 in our sample). Section~4.4 defines both, and Table~9 (p.~32) reports coverage, risk and exceedance under both weightings. The image-weighted risk of the selected policies is 0.2 to 0.5 points lower. Size-weighted sampling of images targets the question-weighted risk directly. It keeps only about a third of the images: CCRC coverage is 21.7\% and 59.5\% at $\alpha=0.10$ and $0.15$, with 67\% and 13\% aborts. This analysis is exploratory: it uses the maximum number of questions per image observed on the benchmark, so we claim no finite-sample guarantee for it.
+
+\rc{Distinguish the application to answer substitution from the existing risk-testing framework [1] and discuss the implications of grouped data [2].}
+
+We have made this distinction explicit. A paragraph ``Relation to Learn-then-Test'' (Section~4.3, p.~15) states that the test is Learn-then-Test ([1] in the comment, [2] in the manuscript) and that Theorem 1 is an instance of it. What is specific to our work is the application: each configuration is a policy that may emit a second predictor's answer, and the controlled quantity is the error rate of the emitted mixture. Reference [2] of the comment ([43] in the manuscript) is cited in the related work and in Section~4.4, and the discussion (p.~43) draws the practical consequence: the number of independently sampled images determines the number of calibration units, and further questions per image help only if their dependence is accommodated, as in the image-level test of Proposition~2.
+
+\section*{Comment 2: independence of the external gate}
+\rc{Check that the external gate is truly independent. The limitations section notes possible image overlap between POPE and AMBER. Please check for shared images across the gate-selection and calibration datasets and rerun the comparison after removing any overlap.}
+
+Thank you for asking us to check this. \textbf{We found no image shared by POPE and AMBER, so there was nothing to remove between them} (Section~5, p.~22). We compared all 500 POPE images with all 1,004 AMBER images (502,000 pairs), using file and pixel hashes and two perceptual hashes, each also on the mirrored image. No file or pixel hash matches, and the smallest pHash distance is 12 of 64 bits. As a positive control, a threshold of 10 recovers 100 of 100 resized and recompressed copies and 99 of 100 cropped copies. This agrees with the stated sources: POPE uses COCO val2014, and the AMBER paper reports COCO 2014 test images and Unsplash.
+
+The same check showed that AMBER itself contains two photographs twice. We merged each pair into one image and \textbf{reran the gate selection and every analysis}; all results in the paper use the merged images. With the original identifiers the AMBER gains would be $-5.4$ and $+2.8$ points instead of $-3.1$ and $+2.2$, with the same signs (Appendix~A.3, Table~A.18).
+
+\rc{Table 12 should also be described as transferring the score and then recalibrating on the target benchmark, not transferring the guarantee itself.}
+
+We agree. The description has been changed in the heading, the text and the caption of what is now Table~13 (p.~37, in Section~6.6). We also reran this experiment, because the original version calibrated on several questions per image. The score, the threshold grid and the gate come from the source benchmark, and calibration now uses one question per target image. At $\alpha=0.10$ almost every split aborts (100\% on AMBER, 94\% on POPE-3000). At $\alpha=0.15$ CCRC covers 56.3\% on AMBER and 48.4\% on POPE-3000, against 76.0\% and 82.3\% in domain. The gate is selected separately for the two calibration procedures, and the table lists both. The pooled version is shown beside it and labelled as an empirical assessment without a finite-sample guarantee.
+
+\rc{Open-set adaptation [3] and out-of-distribution scoring [4] are relevant background for deciding when to abstain under shift, but neither replaces target calibration.}
+
+Thank you for these references. Both are discussed in a new paragraph of the related work, ``Abstaining under a change of domain'' (p.~8), which makes this point.
+
+\section*{Comment 3: confirmation and correction}
+\rc{Separate confirmation from correction. In Table 5, the Qwen2-VL setting at $\alpha=0.10$ changes no answers, despite gaining coverage. Please add a baseline that lets the detector confirm the VLM's answer but never change it, using the same score, gate, and certification procedure. This would show when substitution adds value beyond agreement.}
+
+Thank you; this baseline was very informative. \textbf{We have added it} (Section~5 and Table~3 define it; results in Tables~4, 7 and~8). In the repair region the baseline emits an answer only when the detector agrees with the model. The difference between CCRC and confirmation alone measures the incremental effect of permitting substitution after recalibrating each policy. It includes any change in the selected acceptance threshold induced by that permission.
+
+\begin{itemize}\setlength\itemsep{0.2em}
+\item \emph{COCO, one question per image.} At $\alpha=0.10$ confirmation alone gains $+2.9$ (LLaVA-1.5) and $+1.7$ points (Qwen2-VL) over filtering, and substitution adds +3.1 [+2.1, +3.9] and +2.1 [+1.2, +2.9]. At $\alpha=0.15$ it adds $+0.6$ and $+0.1$. Table~5 (p.~27) counts the changes: per 1,000 questions at $\alpha=0.10$, 29 and 20 wrong answers become right and 4 and 3 right answers become wrong. Missed objects account for 92.6\% of the successful changes for LLaVA-1.5 and nearly all for Qwen2-VL, which the abstract now states.
+\item \emph{Two further models, same COCO questions.} Table~6 (p.~28) adds LLaVA-OneVision-2.5-9B and Qwen3.8-27B. At $\alpha=0.10$ substitution adds $+3.4$ and $+0.9$ points to confirmation, with intervals above zero. The table also expresses the gains as a reduction in abstention: CCRC abstains on 31\% to 56\% fewer questions than filtering, and on 22\% to 45\% fewer than confirmation alone. This relative measure restates the same coverages and was added after the analysis plans, as Section~5 says.
+\item \emph{POPE and AMBER, one question per image.} Substitution adds $+0.8$ to $+1.5$ points on the two larger POPE cells. On AMBER it adds $+1.5$ at $\alpha=0.15$ and costs $0.5$ at $\alpha=0.10$, and both intervals include zero.
+\item \emph{Pooled questions, Qwen2-VL on POPE at $\alpha=0.10$.} As the reviewer noted, no answer changes. The baseline and CCRC are identical there, and the whole gain of $+1.2$ points is confirmation.
+\end{itemize}
+
+The paper now concludes that, on COCO at $\alpha=0.10$, about half of the gain is confirmation, and that with small calibration samples confirmation alone may be preferable, because the added coverage from substitution is uncertain.
+
+\section*{Comment 4: caption experiment}
+\rc{Clarify the caption experiment. Table 15 shows more hallucinated mentions in the continuation after an edit. That does not establish that the full caption contains more hallucinations, because the edit may have removed one earlier false mention. Please report the net change over the full caption.}
+
+Thank you for this correction. The reviewer is right, and the original wording was wrong. Over the full caption, false mentions fall from 2.207 to 1.413. The net change is $-0.793$ (95\% interval $[-0.973,-0.614]$, $p<10^{-13}$): 76 captions have fewer false mentions, 36 the same number and 9 more. The continuation contains 0.207 more. Table~15 (p.~41) reports both, and the abstract, introduction and highlights are corrected. The conclusion we draw is now limited: a correct local edit can increase later false mentions, so the correctness of the edit alone does not justify a sequence-level guarantee. The substitute is always an object annotated as present, so the edit is never wrong; this limit is stated.
+
+\rc{Also explain why the hallucinated-share column rises from 0.433 to 0.447 while the reported paired difference is negative.}
+
+We apologise for the confusion. The column and the difference used two different averages. The values 0.433 and 0.447 were pooled over all mentions, so captions with many mentions weigh more. The difference of $-0.004$ was the mean of per-pair differences over the 111 pairs in which both continuations mention an object. The table now has one row for each: the per-pair means are 0.453 and 0.449 (difference $-0.004$, $p=0.884$), and the pooled shares are 0.433 and 0.446 (difference $+0.013$, 95\% interval $[-0.036,+0.062]$). Recomputing the pooled proportion from the underlying counts gives $171/383=0.44648$, which rounds to 0.446 and not to 0.447. Neither difference is distinguishable from zero. For the same reason we removed the row ``hallucinations per 100 words'', which mixed the two averages.
+
+\section*{Corrections of our own}
+For 58 of the 3,000 POPE questions (``Is there an \ldots'') the detector had been queried with a stray letter of the article. We recomputed these scores and reran every analysis. Secondary ablations were moved to the appendix.
+
+\section*{References named by the reviewer}
+{\small
+{[1]} Angelopoulos et al., Learn then Test, \emph{Annals of Applied Statistics} 19(2), 2025 (already cited; [2] in the manuscript).\\
+{[2]} Lee, Barber and Willett, Distribution-Free Inference with Hierarchical Data, \emph{ACM Journal of Data Science}, 2026 (added; [43]).\\
+{[3]} Liu et al., Distinguish Then Exploit, CVPR 2025 (added; [79]).\\
+{[4]} Xiao et al., Bypassing the Transport Plan, CVPR 2026 (added; [80]).}
+
+We thank the reviewer again. The comments made the claims more precise and the paper more accurate. \hfill The authors
+\end{document}

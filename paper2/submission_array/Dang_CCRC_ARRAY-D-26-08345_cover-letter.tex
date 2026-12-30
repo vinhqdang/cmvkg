@@ -1,0 +1,38 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+\begin{document}
+
+Minh Ngoc Dinh (corresponding author)\\
+Millennia Education, Ho Chi Minh City, Vietnam\\
+minh.dinh@maeducation.com \quad ORCID 0000-0003-4026-6068
+
+\today
+
+Prof.\ Muhamad Akrom, Editor\\
+\emph{Array}
+
+\textbf{Revised submission ARRAY-D-26-08345: ``Certified Correction of Object Hallucinations in Vision--Language Models: Guarantees, Gains and Failure Modes under a Pre-specified Protocol''}
+
+Dear Professor Akrom,
+
+On behalf of all authors, I submit the revised version of the above manuscript. We thank you and the reviewer. All four comments are addressed in the attached point-by-point response, and a version with marked changes is included.
+
+\textbf{Main changes.}
+(1) The main comparison now calibrates on one randomly drawn question per image, which removes the dependence within images that the validity theorem does not allow, and reports coverage and abort rates. Because POPE and AMBER have few images, we added a larger set of COCO images with one question each. With 1,000 calibration images the gain in coverage over filtering is $6.1$ and $3.9$ percentage points at a risk target of $0.10$ for LLaVA-1.5 and Qwen2-VL ($5.4$ and $1.4$ for two newer models). Across the four models this is 31\% to 56\% fewer abstentions. On POPE and AMBER it is $-3.1$ to $+2.2$ points on the cells with at least 83 calibration images, and most splits certify nothing on the smaller ones. The earlier analysis is kept as secondary and described as not covered by the theorem.
+(2) An image comparison found no photograph shared by POPE and AMBER, so the external gate is chosen on images that are not used for calibration. Two photographs that AMBER contains twice were merged and all analyses rerun. The transfer experiment was rerun with one question per image and is described as transferring the score and then recalibrating on the target benchmark.
+(3) A new baseline, in which the detector may confirm the model's answer but never change it, separates confirmation from correction; on the COCO images at a risk target of $0.10$ each supplies about half of the gain.
+(4) The caption experiment now reports the net change over the full caption, which is a reduction in false mentions. We corrected the earlier statement that repair increases hallucination. Secondary ablations were moved to the appendix.
+
+The manuscript is not under consideration elsewhere. The authors have no competing interests to declare and received no specific funding. The use of generative AI tools to support writing and coding is declared in the manuscript. Code, per-item signals and the scripts for all new analyses are at \url{https://github.com/vinhqdang/cmvkg} (directory \texttt{conformal\_followup}).
+
+Sincerely,
+
+Minh Ngoc Dinh, on behalf of Quang-Vinh Dang, Dat Le, Phuong-Lan Nguyen, Hoang-Viet Vu and Ngoc-Son-An Nguyen
+
+\end{document}

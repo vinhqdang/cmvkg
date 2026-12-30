@@ -1,0 +1,280 @@
+\section{Additional results}
+
+Tables~\ref{tab:largegate}, \ref{tab:newer} and~\ref{tab:unitpower} and the corresponding halves of Tables~\ref{tab:origid} and~\ref{tab:transfersmall} calibrate with the image as the unit. Table~\ref{tab:validity} is a simulation whose last column uses one item per image, and Table~\ref{tab:concurrent} is a conceptual comparison. The other tables use item-level calibration (all questions pooled), to which Theorem~\ref{thm:validity} does not apply.
+
+\subsection{Gate selection on COCO}
+\begin{table}[H]
+\centering
+\caption{Coverage (\%) of filtering and of CCRC for each candidate gate on the $3{,}000$ development images, which select $q$, and on COCO-3000. One question per image, $400$ splits. The evaluation columns were not used for the selection.}
+\label{tab:largegate}
+\small
+\resizebox{\textwidth}{!}{\input{tables/large_gate}}
+\end{table}
+
+\subsection{Two newer models on the COCO questions}
+\label{app:newer}
+Table~\ref{tab:four} of the main text includes two additional models at $\alpha=0.10$; this section gives the details. We ran the same protocol (questions, detector scores, gate rule, calibrator, splits, bootstrap) with LLaVA-OneVision-2.5-9B \citep{llavaov25} and Qwen3.8-27B \citep{qwen38}, in 4-bit with thinking disabled (Hugging Face checkpoints \texttt{lmms-lab-encoder/\allowbreak LLaVA-OneVision-2.5-9B-Instruct}, revision \texttt{926f79e}, and \texttt{Qwen/\allowbreak Qwen3.8-27B}, revision \texttt{3756181}). The protocol and the targets $\alpha\in\{0.05,0.10\}$ were fixed and pushed before any output of these models was computed; $0.05$ was added because newer models err less often. The plan also listed a third, smaller model from the Qwen family, which was not run because the evaluation of the $27$B model had completed; no output of it was computed. Table~\ref{tab:newer} gives the result. At $\alpha=0.10$ CCRC adds $5.4$ points to filtering for LLaVA-OneVision-2.5 and $1.4$ for Qwen3.8, with intervals above zero, and substitution adds $3.4$ and $0.9$ points to confirmation. At $\alpha=0.05$ the gate $q=0.10$ is selected and the gains are $0.5$ and $0.1$ points. The gain is thus smallest for the model with the lowest base error, whose filtering already emits $95.4\%$ at $\alpha=0.10$.
+
+\begin{table}[H]
+\centering
+\caption{Two newer models on COCO-3000, one question per image. Columns as in Table~\ref{tab:large}.}
+\label{tab:newer}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/newer}}
+\end{table}
+
+\subsection{AMBER with its original image identifiers}
+\label{app:origid}
+AMBER contains two photographs twice. The analyses in this paper give each pair one identifier. Table~\ref{tab:origid} repeats the gate selection and the comparison with the original $957$ identifiers. Item-level coverage on AMBER differs by at most $0.5$ points. With one question per image the gate changes in six of the ten POPE combinations, because AMBER is their development benchmark, and coverage there differs by at most $1.2$ points; on AMBER the gains are $-5.4$ and $+2.8$ points instead of $-3.1$ and $+2.2$.
+
+\begin{table}[H]
+\centering
+\caption{Merged identifiers (primary) against the original AMBER identifiers. Coverage (\%), abort rate (\%) in parentheses; gain of CCRC over filtering in points.}
+\label{tab:origid}
+\tiny
+\resizebox{\textwidth}{!}{\input{tables/origid}}
+\end{table}
+
+\subsection{Recovering power with whole images as units}
+\begin{table}[H]
+\centering
+\caption{Calibration that keeps the image as the unit: one random question per image (Clopper--Pearson) and all questions with the image-level test of Proposition~\ref{prop:cluster}, for two fold allocations. Coverage (\%), abort rate (\%) in parentheses, gain in points. Each column uses an external gate chosen with its own calibrator and size.}
+\label{tab:unitpower}
+\tiny
+\resizebox{\textwidth}{!}{\input{tables/unit_power}}
+\end{table}
+
+\subsection{All gate variants and audit of all arms}
+\label{app:audit}
+In Table~\ref{tab:itemfull} the external gate is chosen by running the item-level protocol on the development benchmark, on random
+subsamples whose calibration fold has the target's size; the choice is $q=0.05$ in five of the twelve combinations (the small cells at $\alpha=0.10$, POPE-adv LLaVA at $0.15$ and POPE-1500 at $0.10$) and $q=0.5$ in the other seven. The full-size variant treats the whole development benchmark as one calibration sample. The fixed gate $q=0.10$ of Table~\ref{tab:audit}
+was selected in exploratory runs on these benchmarks and is an uncertified reference arm.
+
+\begin{table}[H]
+\centering
+\caption{Table~\ref{tab:item} with all columns. $P(\text{gain}>0)$ is the fraction of bootstrap datasets with a positive gain.}
+\label{tab:itemfull}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/item_full}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Coverage under item-level calibration (\%) with abort rate (ab) and audit statistics for every arm, all items. exc: unconditional exceedance, the
+fraction of all splits that certify a policy whose test-fold risk exceeds $\alpha$; cv: the fraction of all splits that certify a policy whose one-sided $90\%$
+Clopper--Pearson lower bound on the test risk exceeds $\alpha$. Aborted splits count as compliant in both.}
+\label{tab:audit}
+\tiny
+\resizebox{\textwidth}{!}{\input{tables/audit}}
+\end{table}
+
+\subsection{Protocol ladder and start of the sequence}
+\label{app:ladder}
+Tables~\ref{tab:ladder} and~\ref{tab:ladder15} introduce the protocol changes one at a time. Image-grouped folds change coverage by at most $1.2$ points on the POPE cells. Replacing calibration quantiles by fit-fold
+values costs coverage when the sequence starts at $e_0=0$, and the analytic start at $e_0=1$ recovers most of it. Tables~\ref{tab:start}--\ref{tab:start15} vary the number of errors the first hypothesis can tolerate ($k_{\mathrm{start}}=22,38,52,65$ at $\alpha=0.10$) and the placement multiplier $c$: $e_0=0$ fails on a single error in a short first set, and large $e_0$ with $c=1.5$ starts at a threshold at which the score does not
+separate on small folds.
+
+\begin{table}[H]
+\centering
+\caption{Filtering / CCRC coverage (\%) at $\alpha=0.10$ as the protocol changes. Rungs L0--L3 use the
+fixed gate $q=0.10$, rung L4 chooses the gate on the fit fold, and rung L5 keeps items with no detector
+value. L0--L4 use the grounded cohort of each cell; L5 uses all items, so
+its level for AMBER is lower.}
+\label{tab:ladder}
+\small
+\resizebox{\textwidth}{!}{\input{tables/ladder_01}}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{As Table~\ref{tab:ladder} at $\alpha=0.15$.}
+\label{tab:ladder15}
+\small
+\resizebox{\textwidth}{!}{\input{tables/ladder_015}}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Coverage (\%) and abort rate (\%) at $\alpha=0.10$ as the start of the fixed sequence varies,
+filtering and CCRC with the fit-fold gate.}
+\label{tab:start}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/start_01}}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{As Table~\ref{tab:start} at $\alpha=0.05$.}
+\label{tab:start05}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/start_005}}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{As Table~\ref{tab:start} at $\alpha=0.15$.}
+\label{tab:start15}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/start_015}}
+\end{table}
+
+\subsection{Gate polarity}
+Each rule in Table~\ref{tab:sym} gates a fixed fraction $q=0.10$ of its own polarity's margins. Negative-polarity repairs are few ($0$ to $0.21\%$ of test items) and mostly confirm the model's own ``no''.
+\begin{table}[H]
+\centering
+\caption{Gate polarity at $\alpha=0.10$, $q=0.10$ per polarity. Gain over filtering in points, repaired items as a
+percentage of test items, and the number of false-positive errors corrected (pooled over $400$ test folds).
+Pooled margin is the gate used elsewhere in the paper.}
+\label{tab:sym}
+\small
+\resizebox{\textwidth}{!}{\input{tables/sym}}
+\end{table}
+
+\subsection{Scores, detector-only prediction and detector-free scores}
+\label{app:scores}
+\begin{table}[H]
+\centering
+\caption{POPE-1500, filtering only: coverage (\%) with abort rate in parentheses, and area under the
+risk--coverage curve at $\alpha=0.10$ (lower is better).}
+\label{tab:scores}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/scores}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Coverage (\%) of VLM filtering, CCRC (external gate) and detector-only selective prediction,
+and the detector's accuracy on grounded items.}
+\label{tab:detonly}
+\small
+\resizebox{\textwidth}{!}{\input{tables/detonly}}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Coverage (\%, abort rate in parentheses) with channel 1 restricted to the VLM's own signals and with the full score. CCRC uses the
+size-matched external gate in both cases (selected with the matching score); gain is against filtering with the same score.}
+\label{tab:detfree}
+\small
+\resizebox{\textwidth}{!}{\input{tables/detfree}}
+\end{table}
+
+\subsection{Self-repair}
+\label{app:selfrepair}\label{sec:selfrepair}
+Self-repair negates the model's answer where the score is lowest. For binary answers the negated answer is wrong exactly when the model was right, so the risk of the flip region
+is the model's accuracy there.
+
+\begin{proposition}[Self-repair is bounded by slack]
+\label{prop:selfrepair}
+Let the repair be the negation of the model's answer on a region $R$ of mass $c_r$ and let the accepted region have
+mass $c_a$ and risk $r_a$. The risk of the repaired region is $r_r=\Pr[Y=1\mid X\in R]$. If $r_r>\alpha$, the
+emitted mixture has risk at most $\alpha$ only if $c_r\le c_a(\alpha-r_a)/(r_r-\alpha)$.
+\end{proposition}
+\begin{proof}
+On $R$ the emitted answer is $1-\hat a$, correct iff $\hat a$ is wrong, so its error indicator is $Y$ and averaging gives
+$r_r$. The mixture risk $(c_ar_a+c_rr_r)/(c_a+c_r)\le\alpha$ rearranges to $c_r(r_r-\alpha)\le c_a(\alpha-r_a)$.
+\end{proof}
+
+Table~\ref{tab:selfrepair} flips the answer on the bottom $q\in\{0.02,0.05,0.10\}$ of the score. On the POPE cells the
+flip region's risk is $12$--$56\%$, far above $\alpha$, and coverage falls by $4$ to $77$ points with the analytic start. On AMBER the bottom $2\%$ of the score is clean (flip-region risk $2\%$) and
+self-repair gains $+3.1$ points there, while the bottom $5\%$ ($13\%$) already loses $7.3$.
+
+\begin{table}[H]
+\centering
+\caption{Self-repair against filtering at $\alpha=0.10$: gain in points (abort rate, \%) and the risk of the
+flip region $r_{\text{flip}}$ (\%), at both starts; the last column is CCRC with the $q=0.10$ detector gate.}
+\label{tab:selfrepair}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/selfrepair}}
+\end{table}
+
+\subsection{Score transfer to the small POPE cells}
+\begin{table}[H]
+\centering
+\caption{As Table~\ref{tab:transfer} for the three small POPE cells, with the gate again selected separately for the two calibration procedures. Where $q_{\mathrm{one}}$ is ``none'', CCRC is filtering for one question per image only.}
+\label{tab:transfersmall}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/transfer_small}}
+\end{table}
+
+\subsection{Value-indexed and rank-indexed thresholds on a known population}
+\label{app:validity}
+The population is that of \S\ref{sec:validity-audit}, with $3000$ trials per cell. Table~\ref{tab:validity} shows $\alpha=0.10$ and Figure~\ref{fig:validity} the worst case over $\alpha\in\{0.10,0.15\}$.
+\begin{table}[H]
+\centering
+\caption{Known-population exceedance $\Pr[\Risk>\alpha]$ (aborts counted as compliant), $\alpha=\delta=0.10$. ``Value'' fixes thresholds and gate from an
+independent fit sample (the object of Theorem~\ref{thm:validity}); ``rank'' takes them as quantiles of the
+calibration sample; the last column calibrates on one random item per image.}
+\label{tab:validity}
+\small
+\resizebox{\textwidth}{!}{\input{tables/validity}}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_validity.png}
+\caption{Worst-case known-population exceedance over the $\mu$ and $\alpha$ cells, against the intra-image
+correlation of errors, with repair. Horizontal line: $\delta=0.10$.}
+\label{fig:validity}
+\end{figure}
+
+\subsection{Gain decomposition}
+\begin{table}[H]
+\centering
+\caption{Gain decomposition (points of test coverage), $q=0.10$, all items, over the splits in which both arms certify.}
+\label{tab:dilution}
+\small
+\resizebox{\textwidth}{!}{\input{tables/dilution}}
+\end{table}
+
+\subsection{Multi-start search}
+\label{app:multistart}
+The start $e_0$ is one more policy choice that can be searched with the union bound of Corollary~\ref{cor:union}. Table~\ref{tab:multistart} compares the two single starts with the union over $e_0\in\{0,1,2\}$ at $\delta/3$ each; the main analyses use $e_0=1$.
+\begin{table}[H]
+\centering
+\caption{Coverage (\%, abort rate in parentheses) for the single starts $e_0=0$ and $e_0=1$ and for the union over $e_0\in\{0,1,2\}$ at $\delta/3$ each.}
+\label{tab:multistart}
+\small
+\resizebox{\textwidth}{!}{\input{tables/multistart}}
+\end{table}
+
+\subsection{Benchmarks where the detector does not apply}
+\begin{table}[H]
+\centering
+\caption{Filtering (confidence score, image-grouped folds, $400$ splits) where the detector does not apply.
+Coverage (\%) with abort rate in parentheses.}
+\label{tab:sweep}
+\small
+\resizebox{\textwidth}{!}{\input{tables/sweep}}
+\end{table}
+
+\subsection{Grounded-only cohort}
+\label{app:grounded}
+\begin{table}[H]
+\centering
+\caption{As Table~\ref{tab:item} restricted to items with a detector value; no bootstrap.}
+\small
+\resizebox{\textwidth}{!}{\input{tables/grounded}}
+\end{table}
+
+\subsection{Comparison with concurrent methods}
+\begin{table}[H]
+\centering
+\caption{CCRC, BCEA \citep{bcea} (version 4, 21 July 2026) and CEBC \citep{mishra2026cebc}.}
+\label{tab:concurrent}
+\footnotesize
+\begin{tabular}{@{}p{0.17\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.27\textwidth}@{}}
+\toprule
+ & CCRC & BCEA & CEBC\\
+\midrule
+Action on a flagged claim & emit a detector answer, accept, or abstain & acquire more visual evidence, then answer or abstain; the answer is the model's own & rewrite with a VLM, possibly substituting or inserting objects, then delete what remains below threshold\\
+Quantity controlled & error rate of the emitted set, accepted and substituted answers together & error rate of emitted claims & per-mention false-accept rate of a detector threshold on hallucinated mentions in base captions\\
+Guarantee & finite-sample, probability $1-\delta$ over calibration, i.i.d.\ units & finite-sample, Bonferroni-corrected Clopper--Pearson over a fixed grid; a full-level scan is labelled uncertified & none stated; no theorem, no sampling model\\
+Revised output inside the guarantee & yes & not applicable (no revision) & no; the rewrite may use objects at $\tau-0.05$ and is outside the calibration\\
+Calibration procedure & fixed-sequence test over values from the fit fold & fixed grid, Bonferroni & one clipped quantile\\
+Role of the detector & channel 2: supplies the substituted answer and its margin & optional guide for acquisition & sole arbiter of support\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility}
+\begin{sloppypar}
+All numbers in the paper are generated from per-item signals by the scripts in the released repository
+(\texttt{conformal\_followup/revision}): \texttt{attach\_image\_ids.py} recovers and verifies image identifiers;
+\texttt{ccrc\_rev.py} implements the protocol; \texttt{regress\_legacy.py} checks that the conventional-protocol mode reproduces the
+numbers of the baseline implementation; \texttt{make\_coco\_large.py} holds the question set and analysis plan of the COCO study and \texttt{exp\_large.py} runs it, \texttt{exp\_newer.py} runs the two newer models; \texttt{exp\_unit.py} runs the one-question analysis of POPE and AMBER, the confirmation baseline and the image-level test, \texttt{exp\_unit\_sim.py} their known-population audit, \texttt{exp\_overlap.py} the image comparison, \texttt{exp\_origid.py} the rerun with the original AMBER identifiers and \texttt{exp\_transfer.py} the transfer study; the other \texttt{exp\_*.py} produce the remaining results files and \texttt{make\_tables.py}, \texttt{make\_tables\_array.py},
+\texttt{make\_figures.py} the tables and figures. The analysis plans were pushed before any model output was computed, in commits \texttt{e5316aa} (COCO study) and \texttt{1a485ef} (newer models). Splits are deterministic in the seed.
+\end{sloppypar}

@@ -1,0 +1,14 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{POPE-1500} & \multicolumn{2}{c}{POPE-3000} & \multicolumn{2}{c}{AMBER(d)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Policy & $\alpha=0.10$ & $0.15$ & $\alpha=0.10$ & $0.15$ & $\alpha=0.10$ & $0.15$\\
+\midrule
+Filtering, score from the VLM's own signals & 58.8 (1) & 80.7 (0) & 67.7 (0) & 88.2 (0) & 52.8 (0) & 66.3 (0)\\
+Filtering, full score & 68.1 ($<$1) & 85.6 (0) & 76.5 (0) & 90.9 (0) & 64.7 (0) & 75.9 ($<$1)\\
+CCRC, score from the VLM's own signals & 71.2 (1) & 88.0 (0) & 77.1 (0) & 92.6 (0) & 59.2 (0) & 72.7 (0)\\
+CCRC, full score & 69.5 (0) & 92.8 (0) & 82.9 (0) & 95.8 (0) & 68.0 ($<$1) & 79.9 (0)\\
+Detector's answers only & 56.3 (0) & 84.5 (0) & 67.6 (0) & 88.3 (0) & 39.6 (4) & 41.4 (6)\\
+Self-repair, $q=0.05$, full score & 4.1 (94) & 14.4 (84) & 0.0 (100) & 4.2 (96) & 57.4 (17) & 79.9 (2)\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,12 @@
+\begin{tabular}{lccccccccccc}
+\toprule
+ & & & & \multicolumn{2}{c}{answer unchanged} & \multicolumn{2}{c}{answer changed} & net & changes & FP errors & FN errors\\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Model & $\alpha$ & accepted & repaired & correct & incorrect & wrong$\to$right & right$\to$wrong & corrected & right (\%) & corrected / all & corrected / all\\
+\midrule
+LLaVA-1.5-7B & 0.10 & 851.7 & 64.5 & 28.3 & 3.3 & 28.8 & 4.1 & 24.7 & 88 & 2.1 / 59.5 & 26.6 / 87.2\\
+ & 0.15 & 963.9 & 10.5 & 4.3 & 0.6 & 5.3 & 0.3 & 4.9 & 94 & 0.9 / 59.5 & 4.3 / 87.2\\
+Qwen2-VL-2B & 0.10 & 919.0 & 39.5 & 15.5 & 0.7 & 19.9 & 3.4 & 16.5 & 85 & 0.0 / 32.3 & 19.9 / 81.8\\
+ & 0.15 & 998.5 & 0.8 & 0.1 & 0.0 & 0.7 & 0.0 & 0.7 & 100 & 0.0 / 32.3 & 0.7 / 81.8\\
+\bottomrule
+\end{tabular}

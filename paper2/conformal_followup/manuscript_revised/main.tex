@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+% Journal-agnostic submission draft. Anonymous for review; the title page with author details is
+% title_page.tex. Reformat to the target journal's class by replacing this preamble and the
+% bibliography style only: all content lives in the \input files.
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,multirow,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Risk}{\mathcal{R}}
+\newcommand{\Cov}{\mathcal{C}}
+\newcommand{\emit}{\mathcal{E}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\Iota}{\mathcal{I}}
+\newcommand{\ind}[1]{\mathbf{1}\{#1\}}
+
+\title{Certified Correction of Object Hallucinations in Vision--Language Models:\\
+Guarantees, Gains and Failure Modes under a Pre-specified Protocol}
+\author{Anonymous Author(s)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Selective prediction gives a vision--language model (VLM) a distribution-free guarantee on its emitted answers
+at the price of abstaining on the rest. When the base error rate $\mu$ exceeds the target $\alpha$, any
+predictor that only emits or abstains the model's own answer must abstain on at least $(\mu-\alpha)/(1-\alpha)$ of
+inputs. For object-existence questions we study a predictor that may emit a different answer: Certified-Correction Risk Control (CCRC) accepts the
+model's answer where a correctness score is high, substitutes the answer of a distinct evidence source where that source is decisive, abstains otherwise, and certifies the error rate of
+everything emitted with a fixed-sequence Clopper--Pearson test. We prove validity for policy families indexed by
+pre-specified score values under i.i.d.\ sampling of calibration units, and evaluate under a protocol in which the
+proved and evaluated procedures coincide: folds are unions of images, and thresholds, repair gate and sequence start
+are fixed before calibration. On six benchmark--backbone cells, certified coverage over filtering rises by $0.8$ to $7.3$
+points with a gate fixed on external data at the target's calibration size, positive in all twelve combinations; an image-level bootstrap excludes zero in seven. Most repaired items re-emit the model's own answer with
+detector confirmation. The correctness score supplies most of the coverage; fixed-sequence testing is fragile with small calibration folds. A small matched-prefix experiment suggests that repairing a claim mid-caption increases downstream
+hallucination.
+\end{abstract}
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_setup}
+\input{sec_method}
+\input{sec_protocol}
+\input{sec_results}
+\input{sec_concurrent}
+\input{sec_sequential}
+\input{sec_discussion}
+
+\bibliographystyle{abbrvnat}
+\bibliography{refs}
+
+\appendix
+\input{sec_appendix}
+\end{document}

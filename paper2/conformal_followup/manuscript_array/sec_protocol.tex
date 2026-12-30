@@ -1,0 +1,103 @@
+\section{Experimental protocol}
+\label{sec:protocol}
+
+\paragraph{Models, benchmarks and signals}
+Backbones are LLaVA-1.5-7B \citep{llava} in 4-bit, Qwen2-VL-2B-Instruct \citep{qwenvl}, and LLaVA decoded with
+visual contrastive decoding \citep{vcd}. Two newer models are run on the COCO questions only (\ref{app:newer}). Channel 2 is OWLv2-base \citep{owlv2} with $\theta=0.15$. The primary comparison uses a set of $6{,}000$ COCO questions, one per image, described next. The other benchmarks are
+the POPE adversarial split \citep{pope} and the AMBER discriminative benchmark \citep{amber}; MME, GQA and
+HallusionBench appear only where the detector does not apply (\S\ref{sec:noevidence}). Per-item signals were
+extracted once and are released, so every analysis below runs on a CPU. The POPE and AMBER signals were extracted in two batches with the same prompts and detector query; in the second AMBER batch (items $500$--$2999$), photographs larger than $2000$ pixels on the long side were shrunk before detection because the
+detector's preprocessing of the largest ones exhausted host memory. The detector is queried with ``a photo of a'' followed by the object name. For $58$ of the $3{,}000$ POPE questions, those of the form ``Is there an \dots'', the original extraction
+kept a stray letter of the article in the query. The detector scores of these questions were recomputed with a correct query and every analysis was rerun.
+
+\paragraph{COCO questions with one question per image}
+POPE and AMBER supply at most $500$ and $955$ images, too few for a precise comparison when the image is the calibration unit. We therefore built a larger set in the style of POPE in which every image carries one question, so that the question and the image are the same unit. Assumption~\ref{ass:iid} then requires that the images be independent draws. The benchmark is a finite set of images split at random, so we read the guarantee under a superpopulation model in which these images are an independent sample from a population of such images. From the $18{,}985$ COCO val2014 images
+that have at least three annotated object categories and are not among the $500$ POPE images, $6{,}000$ were drawn at random. For each image a fair coin decides whether the object asked about is present; a present object is uniform over the annotated categories, and an absent one is uniform over the three absent categories that co-occur most often with the annotated ones
+($49.6\%$ of the questions have the answer yes). The category co-occurrence matrix behind the absent objects was computed once from the annotations of all COCO val2014 images, before the development and evaluation images were selected and before any model output was obtained. We treat it as part of the fixed benchmark construction. The application of Theorem~\ref{thm:validity} thus relies on the modelling assumption that the resulting image--question pairs are independent draws from the target population; the theorem does not account for dependence induced by estimating the question-generation rule from the benchmark itself. The first $3{,}000$ images are development images and serve only to choose the gate $q$, for each model and target, as the candidate with the highest mean coverage. The gate is then applied unchanged to the other $3{,}000$ images, which we call COCO-3000 and on which fit, calibration and test folds of $1{,}000$ images are drawn. The questions, the split into
+development and evaluation images, the candidate gates, the calibrator, the targets and the comparisons to report were written down and pushed to the public repository before any model output on these images was computed. The plan was made after the results on POPE and AMBER were known. Backbones are LLaVA-1.5-7B and Qwen2-VL-2B; score, detector, operating point and test are those used elsewhere in the paper.
+
+\paragraph{Cohorts and the unit of splitting}
+A POPE cell of $N$ questions holds the first $N$ rows of the public adversarial split in its published order. AMBER lists its questions by type, so the discriminative questions were shuffled once (Python's \texttt{random} generator, seed $0$) and the first $3{,}000$ of the shuffled list were used. We recovered the image identifier of every
+item from the benchmark metadata and verified the reconstruction against the cached gold labels, object phrases
+and categories (all agree). Table~\ref{tab:cohort} reports what enters each cell. The POPE items are
+six questions per image (three present, three absent objects), so there are $75$, $100$, $250$ and $500$ distinct
+images in the four POPE cell sizes; the smaller POPE cells are subsets of the largest one's images, and POPE-3000 is the whole
+adversarial split. AMBER contributes $3.1$ items per image over $955$ distinct photographs. Folds are unions of whole images, drawn at
+random with a third of the images per fold. The intra-image correlation of the model's errors is slightly \emph{negative}
+($-0.01$ to $-0.05$): in POPE the balanced yes/no design makes an error on one question of an image mildly predictive of a
+correct answer on another. A negative estimate does not make the questions of an image independent, so it does not bring pooled questions under Theorem~\ref{thm:validity}.
+
+\paragraph{Calibration units}
+The primary analysis calibrates on one question per image, drawn uniformly at random from each calibration image, redrawn in every split and shared by all arms of that split. The fit fold keeps all its questions, since it needs only to be independent of the calibration
+sample, and the test fold keeps all its questions. With a third of the images per fold this leaves $1{,}000$ calibration units on COCO-3000 and $25$ to $318$ on POPE and AMBER, against $k_{\mathrm{start}}(1)=38$ emitted units needed at $\alpha=\delta=0.10$ (Lemma~\ref{lem:kstart}); the three small POPE cells, with $25$ or $33$ units, can therefore be
+expected to abort, and we report abort rates throughout. On POPE and AMBER the external gate is re-chosen for this calibrator: the development benchmark is subsampled to the target's number of images and calibrated with one question per image. POPE has only $500$ images, so the gate for AMBER ($955$ images) is chosen with $166$ calibration units
+and not $318$. The \emph{item-level} analysis, which pools all questions of the calibration images, is secondary; the ablations of \S\S\ref{sec:item}--\ref{sec:score} use it, because they compare arms on identical folds and would mostly abort on the small cells otherwise.
+
+\paragraph{Overlap between the development and target benchmarks}\label{par:overlap}
+The external gate must be independent of the calibration sample, so POPE and AMBER must not share images. POPE uses COCO val2014; the AMBER paper states that its images come from the COCO 2014 test set and from Unsplash \citep[App.~A.1.1]{amber}, and the COCO splits are disjoint. We
+checked the pixels: all $500$ POPE images against all $1{,}004$ AMBER images ($502{,}000$ pairs), with file and pixel hashes and with $64$-bit perceptual (pHash) and difference (dHash) hashes of each image and its mirror image. No file or pixel hash matches, and the smallest pHash distance is $12$ bits. On $100$ POPE images as positive controls, a
+pHash distance of at most $10$ recovers all copies resized by half and recompressed, and $99$ of $100$ copies cropped by $5\%$. The $326$ pairs with a dHash distance of at most $10$ are accidental (none has a thumbnail correlation of $0.95$ or more, and the ten closest, inspected by eye, show different scenes). There is thus no overlap to remove. (The AMBER images were read from a public copy whose questions and image names match the official release, because the archive used for the original extraction was no longer accessible.) The
+same check found that AMBER contains two photographs twice (\texttt{AMBER\_859}/\texttt{979} and \texttt{903}/\texttt{956}). In every analysis each pair has one identifier, so that its questions share a fold and count as one image; \ref{app:origid} reports the results with the original identifiers.
+
+\begin{table}[t]
+\centering
+\caption{Cohort flow. ``Detector value'' is the number of items for which the detector returned a score; the
+remaining items stay in every analysis, keep the channel-1 decision, and cannot be repaired. In POPE the
+exclusions are object phrases the extraction script failed to parse (POPE contains the typo ``imange''); in AMBER
+they are the attribute and relation queries, which name no object. ICC is the intra-image correlation of the
+model's errors.}
+\label{tab:cohort}
+\small
+\resizebox{\textwidth}{!}{\input{tables/cohort}}
+\end{table}
+
+\paragraph{Primary analysis and missing evidence}
+The primary cohort contains all items. Items with no detector value receive zeroed grounding features and a
+missing-evidence flag in the score, and a margin $m=-1$ so they are never repaired. A secondary analysis restricted to
+items with a detector value appears in \ref{app:grounded}. Excluding the items would analyse the
+detector's coverage; a deployed system must decide what to do with a question the detector cannot parse.
+
+\paragraph{Procedure}
+Each split draws three image-disjoint folds (fit, calibration, test); the score is a logistic regression with five
+features (the VLM's probability, its confidence margin, the detector score, the detector score signed by the VLM's
+answer, and the missing flag); thresholds and gate are fixed from the fit fold as in \S\ref{sec:fixing}; the
+fixed-sequence test uses Clopper--Pearson bounds at $\delta=0.10$ on the calibration units; and the deployed policy is evaluated on the test fold.
+We use $400$ paired splits per cell, so every arm in a comparison sees identical folds.
+
+\paragraph{Uncertainty}
+Repeated random splits of one benchmark measure how sensitive the procedure is to the split. They do not
+measure how the result would change on a fresh benchmark. We therefore report gains as the mean over the $400$ splits
+with a $95\%$ percentile interval from an \emph{outer image-level bootstrap}. As many images as the benchmark has are drawn with replacement, the protocol is run on the resampled benchmark over repeated splits, and the interval is taken over the mean gains of the bootstrap datasets. Each split divides the distinct images into thirds, and all copies of an image go to the same fold.
+With one question per image, each copy contributes its own draw and counts as one unit, so the number of calibration units varies from split to split and is only on average that of the original benchmark. The external gate is held at its selected value, so the intervals are conditional on the selected gate. We use $1{,}000$ bootstrap datasets with $50$ splits each on COCO and
+$300$ with $20$ splits on POPE and AMBER. The plan for COCO had specified $300$ and $20$ there too; the numbers were raised later to reduce Monte Carlo error. For COCO we also report the relative reduction in abstention, $(C_{\mathrm{CCRC}}-C_{b})/(1-C_{b})$, where $C$ is the mean coverage over splits and $b$ is filtering or confirmation alone, with intervals from the same bootstrap datasets. This is a second reading of the same coverages; it was added after the analysis plans and changes no test. Aborted splits count as zero coverage in the bootstrap too, and we report how often they occur. We do not report $p$-values over splits. All differences are computed from unrounded estimates and may differ slightly from differences between the displayed values.
+
+\paragraph{Validity audits}\label{par:audits}
+Realised test-fold risk carries finite-sample variability and cannot audit a population guarantee: a policy whose true risk is
+$0.08$ exceeds $0.10$ on a $150$-item test fold with substantial probability. We distinguish \emph{unconditional exceedance}, computed over all splits with aborted splits counted as compliant, from \emph{conditional exceedance}, computed only over non-aborted splits. Theorem~\ref{thm:validity} controls the probability of selecting a non-compliant policy over the entire calibration procedure. It does not provide the same bound conditional on successful certification: with probability $p$ of certifying, the conditional probability of a violation can be as large as $\min\{1,\delta/p\}$. Conditional exceedance can therefore be high when certification is rare. Tables report
+the unconditional rate; dividing it by one minus the abort rate gives the conditional one. The \emph{confident-violation} rate (cv) is the fraction of all splits in which a policy is certified and the one-sided $90\%$ Clopper--Pearson \emph{lower} bound on its test-fold risk exceeds $\alpha$; for a compliant policy and independent test items this happens with probability at most $0.1$. Test folds
+are used for nothing else: no score, threshold, gate or start is selected on them. Auditing the guarantee itself requires a known
+population, which the simulation in \S\ref{sec:validity-audit} provides.
+
+\paragraph{Confirmation-only baseline}
+To separate confirmation from correction we add an arm that uses the same score, gate, folds, calibration units and test as CCRC, and in which the detector may confirm the model's answer but never change it: in the repair region the item is emitted if $b(x)=\hat a(x)$ and abstained on otherwise. It emits only the model's own answers, so Proposition~\ref{prop:floor} binds
+it, whereas CCRC is outside that bound. Table~\ref{tab:arms} lists the three policies. Each arm uses the same fitted correctness score, candidate threshold grid and calibration data. The certification procedure is run separately for each arm, so the selected thresholds may differ. The difference between CCRC and confirmation alone is therefore the incremental effect of permitting substitution after recalibrating each policy, including any change in the selected acceptance threshold.
+
+\begin{table}[t]
+\centering
+\caption{Action of each policy by region. $s$: correctness score; $t$: the acceptance threshold selected for that arm; $m$: detector margin; $g$: repair gate.}
+\label{tab:arms}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & $s\ge t$ & $s<t$, $m\ge g$ & $s<t$, $m\ge g$\\
+Policy & & detector agrees & detector disagrees\\
+\midrule
+Filtering & emit VLM & abstain & abstain\\
+Confirmation only & emit VLM & emit VLM & abstain\\
+CCRC & emit VLM & emit VLM & emit detector\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+All policies abstain when $s<t$ and $m<g$.
+\end{table}

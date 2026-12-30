@@ -1,0 +1,107 @@
+\documentclass[review,number]{elsarticle}
+% Array (Elsevier): elsarticle class, numeric references.
+\usepackage{url}
+\usepackage{booktabs,multirow,array}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\Risk}{\mathcal{R}}
+\newcommand{\Cov}{\mathcal{C}}
+\newcommand{\emit}{\mathcal{E}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\Iota}{\mathcal{I}}
+\newcommand{\ind}[1]{\mathbf{1}\{#1\}}
+\journal{Array}
+
+\begin{document}
+\begin{frontmatter}
+\title{Certified Correction of Object Hallucinations in Vision--Language Models:\\
+Guarantees, Gains and Failure Modes under a Pre-specified Protocol}
+
+\author[bu]{Quang-Vinh Dang\fnref{o1}}
+\ead{vinh.dq4@buv.edu.vn}
+\author[uef]{Dat Le\fnref{o2}}
+\ead{datla@uef.edu.vn}
+\author[mil]{Minh Ngoc Dinh\corref{cor1}\fnref{o3}}
+\ead{minh.dinh@maeducation.com}
+\author[bu]{Phuong-Lan Nguyen}
+\ead{30066017@st.buv.edu.vn}
+\author[bu]{Hoang-Viet Vu}
+\ead{30066555@st.buv.edu.vn}
+\author[iuh]{Ngoc-Son-An Nguyen}
+\ead{annns25871@pgr.iuh.edu.vn}
+\cortext[cor1]{Corresponding author.}
+\fntext[o1]{ORCID: 0000-0002-3877-8024}
+\fntext[o2]{ORCID: 0009-0005-5038-8570}
+\fntext[o3]{ORCID: 0000-0003-4026-6068}
+\address[bu]{British University Vietnam, Hung Yen, Vietnam}
+\address[uef]{Department of Science, Technology, and International Projects, Ho Chi Minh City University of Economics and Finance, Ho Chi Minh City, 700000, Vietnam}
+\address[mil]{Millennia Education, Ho Chi Minh City, Vietnam}
+\address[iuh]{Industrial University of Ho Chi Minh City, Ho Chi Minh City, Vietnam}
+
+\begin{abstract}
+Selective prediction controls the error rate of emitted answers by abstaining on uncertain inputs. When the base error rate exceeds a specified risk target, this approach imposes a lower bound on abstention. We extend the action space of selective vision--language prediction with evidence-based answer substitution. Certified-Correction Risk Control (CCRC) accepts high-confidence answers, uses an object detector to confirm or replace selected answers, and abstains otherwise. A fixed-sequence test controls the error rate of the combined output under independent calibration units and a pre-specified policy family. On COCO, using one question per image and 1,000 calibration images, CCRC improves coverage over filtering by 1.4 to 6.1 percentage points across four vision--language models at a 10\% risk target, which corresponds to 31--56\% fewer abstentions. Answer substitution adds coverage beyond detector confirmation for all four models; for LLaVA-1.5 and Qwen2-VL it contributes 3.1 and 2.1 points. Missed objects account for 92.6\% of successful substitutions for LLaVA-1.5 and nearly all for Qwen2-VL. At a 15\% risk target, gains for these two models fall to 1.1 and 0.3 points. Experiments on POPE and AMBER show that limited numbers of independent calibration images can substantially reduce coverage and lead to frequent certification failures. In a separate experiment on 121 captions, correcting one false object mention reduces the total number of false mentions by 0.79 on average, while introducing 0.21 additional false mentions downstream. These results identify when correction improves selective prediction and why local correction alone is insufficient for sequence-level risk control.
+\end{abstract}
+
+\begin{highlights}
+\item A repair-and-certify selective predictor with a finite-sample risk guarantee
+\item Calibration uses one randomly selected question per image
+\item On COCO at 10\% risk, repair cuts abstention by 31 to 56\% across four models
+\item Answer substitution adds coverage beyond detector confirmation in all four models
+\item Caption repair lowers false mentions overall but adds some downstream
+\end{highlights}
+
+\begin{keyword}
+conformal prediction \sep selective prediction \sep risk control \sep vision--language models \sep hallucination \sep uncertainty quantification
+\end{keyword}
+\end{frontmatter}
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_setup}
+\input{sec_method}
+\input{sec_protocol}
+\input{sec_results}
+\input{sec_sequential}
+\input{sec_discussion}
+
+\section*{Data and code availability}
+Per-item model and detector signals, image identifiers and every script that produces the tables and figures are
+released at \url{https://github.com/vinhqdang/cmvkg} (directory \texttt{conformal\_followup}, with the analysis scripts in \texttt{revision}).
+
+\section*{CRediT authorship contribution statement}
+\textbf{Quang-Vinh Dang}: Conceptualization, Methodology, Software, Formal analysis, Investigation, Writing.
+\textbf{Dat Le}, \textbf{Minh Ngoc Dinh}, \textbf{Phuong-Lan Nguyen}, \textbf{Hoang-Viet Vu}, \textbf{Ngoc-Son-An Nguyen}: Writing -- review \& editing.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work, the authors used generative AI tools to support writing and coding. All ideas, algorithms and research directions are the authors' own.
+The authors reviewed and edited all content produced with these tools and take full responsibility for the content of the publication.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\appendix
+\input{sec_appendix}
+\end{document}

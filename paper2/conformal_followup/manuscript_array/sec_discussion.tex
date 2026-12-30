@@ -1,0 +1,35 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the guarantee says}
+With probability at least $1-\delta$ over the calibration sample, the population risk of the deployed policy, accepted and
+substituted answers together, is at most $\alpha$. It says nothing about a single item, a finite test fold, a distribution other than the one the calibration units were drawn from, the coverage that results, or the risk conditional on having obtained a certificate. It requires independent calibration units and a policy family fixed beforehand. Drawing one question per image removes the dependence within images. That the images are independent draws from the target population is an assumption, and for a finite benchmark split at random it is a statement about the population the benchmark represents.
+
+\paragraph{What the evidence supports}
+On COCO, with $1{,}000$ calibration images, CCRC adds $1.4$ to $6.1$ points of coverage to filtering across four models at $\alpha=0.10$, which is $31\%$ to $56\%$ fewer abstentions. For the two models of the primary analysis about half of the gain is confirmation, and for all four substitution adds coverage beyond it. At $\alpha=0.15$ filtering is close to full coverage and repair has little to add.
+On POPE and AMBER the number of images limits the analysis: the change is $+1.4$ to $+2.2$ points where a comparison is possible, except for a loss of $3.1$ points on AMBER at $\alpha=0.10$, and both AMBER intervals include zero. On the cells with $25$ or $33$ calibration images nearly every split aborts.
+The gains of $+0.8$ to $+7.2$ points obtained by pooling all questions carry no guarantee. In that analysis the correctness score contributes more coverage than the repair.
+
+\paragraph{What grouped data imply in practice}\label{par:grouped}
+The number of independently sampled images determines the number of independent calibration units. Additional questions within an image can still improve statistical power when their dependence is explicitly accommodated, as in Proposition~\ref{prop:cluster}. A benchmark of $100$ images with six questions each looks like $600$ items and supplies about $33$ calibration units. A practitioner should collect more images before more questions per image, state whether the controlled risk weights images or questions equally, and, if
+several questions per image exist already, consider an image-level test, which recovered $13$ points of coverage for filtering on POPE-3000 at $\alpha=0.10$ but certified almost nothing on the smallest cells.
+
+\paragraph{Scope, and other hallucination types}
+The method as evaluated repairs object-existence answers, and in practice mostly missed objects. With the default pooled-margin gate, false positives are corrected only when the gate is wide. Extending the method needs a
+distinct evidence source for each claim type, with a margin that can gate repair: for attributes, a region-level classifier or a
+second VLM queried on a crop; for counts, a detector's instance count; for relations, a scene-graph model. The test would not
+change, but whether a source with a decisive margin exists for those claims is an empirical question this
+paper does not answer.
+
+\paragraph{Limitations}
+(i) The task is binary object existence, with one detector. The backbones of the main analyses are small; for the strongest model we ran, Qwen3.8-27B, the gain is $1.4$ points at $\alpha=0.10$ and $0.1$ at $\alpha=0.05$ (\ref{app:newer}). The gains with intervals above zero come from COCO photographs and the $80$ COCO categories; most val2014 images belong to the COCO 2017 training split, which is widely used to train vision--language models, so error rates on them may be lower than on new photographs. (ii) The detector's operating point $\theta=0.15$ was fixed
+in the extraction scripts and is not varied; we do not claim it was chosen independently of the benchmarks.
+(iii) The size-matched gate rule was defined after the full-size rule had been seen to fail on small cells, and the COCO-3000 comparison was designed after the POPE and AMBER results were known, although its plan was fixed before its data were computed. The gate for AMBER was chosen with fewer calibration images than the target has. (iv) The bootstrap intervals reflect sampling of images from the benchmark and are conditional on the selected gate. (v) The caption experiment uses an edit that is always right and follows one continuation of fixed length; free-form generation is not covered by the guarantee.
+(vi) We did not run BCEA or CEBC, nor a second detector.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Answer substitution can improve coverage under a fixed risk target when a second predictor provides useful evidence and enough independent calibration observations are available. On COCO at a $10\%$ risk target, CCRC abstained on $31\%$ to $56\%$ fewer questions than filtering across four models, and substitution contributed approximately half of the improvement for the two models of the primary analysis. With fewer calibration images, the benefit was smaller and more uncertain, and certification frequently failed on the smallest benchmarks.
+
+These findings have two practical implications. Evaluations should distinguish confirmation from answer substitution, and calibration sample size should be measured in independent sampling units. For free-form generation, the observed downstream effects further indicate that a correct local edit does not guarantee an improvement in every completed caption.

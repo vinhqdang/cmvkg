@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code or build on this work, please cite the paper below."
+title: "CMVKG-Guard"
+type: software
+authors:
+  - family-names: "Dang"
+    given-names: "Quang-Vinh"
+  - family-names: "Nguyen"
+    given-names: "Ngoc-Son-An"
+  - family-names: "Vo"
+    given-names: "Thi-Bich-Diem"
+  - family-names: "Dinh"
+    given-names: "Minh Ngoc"
+  - family-names: "Le"
+    given-names: "Dat"
+  - family-names: "Vu"
+    given-names: "Hoang Viet"
+  - family-names: "Nguyen"
+    given-names: "Phuong Lan"
+repository-code: "https://github.com/vinhqdang/cmvkg"
+preferred-citation:
+  type: article
+  title: "Real-time hallucination correction in vision-language models using dynamic knowledge graph verification"
+  authors:
+    - family-names: "Dang"
+      given-names: "Quang-Vinh"
+    - family-names: "Nguyen"
+      given-names: "Ngoc-Son-An"
+    - family-names: "Vo"
+      given-names: "Thi-Bich-Diem"
+    - family-names: "Dinh"
+      given-names: "Minh Ngoc"
+    - family-names: "Le"
+      given-names: "Dat"
+    - family-names: "Vu"
+      given-names: "Hoang Viet"
+    - family-names: "Nguyen"
+      given-names: "Phuong Lan"
+  journal: "Discover Artificial Intelligence"
+  volume: 6
+  start: "1607"
+  year: 2026
+  month: 8
+  doi: "10.1007/s44163-026-01778-z"
+  url: "https://doi.org/10.1007/s44163-026-01778-z"

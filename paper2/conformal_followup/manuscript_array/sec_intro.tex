@@ -1,0 +1,42 @@
+\section{Introduction}
+\label{sec:intro}
+
+Hallucinated object claims limit the use of vision--language models (VLMs) wherever a wrong answer is costly. Selective prediction
+addresses this by letting the model abstain: a score ranks the model's answers, a threshold is calibrated on held-out data, and the model
+answers only above it. Conformal and risk-controlling variants \citep{bates2021rcps,angelopoulos2021ltt,angelopoulos2024crc} give
+a finite-sample guarantee, without assumptions on the score or the model, that the error rate among emitted answers stays below a
+target $\alpha$. Existing conformal methods for VLMs filter, back off or abstain
+\citep{conflvlm,bcea,atabuzzaman2026introconformal}; mitigation methods repair outputs but give no guarantee
+\citep{woodpecker,lure,reverse,cmvkgguard}.
+
+The guarantee has a price that no score can remove. Kotte \citep{crcimposs} shows that when the base error rate $\mu$ exceeds $\alpha$, any
+predictor that only emits or abstains the model's own answer must abstain on at least $(\mu-\alpha)/(1-\alpha)$ of inputs
+(Proposition~\ref{prop:floor}). The proof uses one premise, that abstention cannot change the correctness of the model's answer, so a predictor that may
+emit a \emph{different} answer lies outside it.
+
+We study that possibility for yes/no object-existence questions, with an open-vocabulary detector as the second predictor.
+\emph{Certified-Correction Risk Control} (CCRC) accepts the model's answer where a correctness score is high, lets the
+detector confirm or replace the answer where the detector's evidence is decisive, abstains otherwise, and controls the error rate of the whole emitted set
+(Figure~\ref{fig:qualitative}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_qualitative.png}
+\caption{The three actions of CCRC on real POPE images (LLaVA-1.5, OWLv2). \emph{Accept}: the correctness score is high and the model is right.
+\emph{Repair}: the model misses an object that is present and scores low, the detector finds it with high confidence, and its answer is emitted instead.
+\emph{Abstain}: neither source is reliable (here both are wrong with weak evidence), so no answer is emitted. The split shown is illustrative: it uses item-level calibration and the exploratory gate $q=0.10$, to which Theorem~\ref{thm:validity} does not apply.}
+\label{fig:qualitative}
+\end{figure}
+
+This work makes three contributions. First, we extend the action space of selective vision--language prediction to evidence-based answer substitution. We show how fixed-sequence Learn-then-Test \citep{angelopoulos2021ltt} with exact binomial bounds controls the selective risk of the resulting mixture of original and substituted answers, and we identify the sampling conditions that this guarantee requires.
+Second, we evaluate the method using images as calibration units and separate the coverage gained through confirmation from that gained through answer substitution. We also quantify how calibration sample size and within-image dependence affect the procedure. Third, we investigate local correction in free-form captions and measure its direct and downstream effects on the number of false object mentions.
+
+\paragraph{Main findings}
+With one question per image and $1{,}000$ calibration images from COCO, CCRC raises coverage over filtering at $\alpha=0.10$ by $6.1$ points for LLaVA-1.5 ($95\%$ interval $[4.5,7.5]$) and $3.9$ for Qwen2-VL ($[2.5,8.7]$). These gains remove $42\%$ and $48\%$ of filtering's abstentions. About half of the gain comes from confirmation, and substitution adds $3.1$ and $2.1$ points beyond it. Two newer models gain $5.4$ and $1.4$ points, so that across the four models CCRC abstains on $31\%$ to $56\%$ fewer questions than filtering and on $22\%$ to $45\%$ fewer than confirmation alone. Most successful substitutions restore missed objects; false claims that an object is present are rarely corrected. At $\alpha=0.15$ filtering already emits $96$--$100\%$ and the gains are $1.1$ and $0.3$ points (\S\ref{sec:main}).
+POPE and AMBER have $25$ to $318$ calibration images. On the smallest cells most splits certify nothing, and on the others the change in coverage is $-3.1$ to $+2.2$ points.
+Pooling several questions per image gives more calibration data and larger apparent gains, but the theorem does not cover it; we report it as a secondary analysis.
+In captions, replacing one false mention by a correct one lowers the number of false mentions in the whole caption by $0.79$ on average and raises it by $0.21$ in the continuation (\S\ref{sec:sequential}).
+
+\paragraph{Scope}
+The controlled experiments concern binary existence questions and one detector, on $6{,}000$ COCO images with one question each and on
+two benchmark families that share no image ($500$ POPE images, nested across the POPE cells, and $955$ AMBER images). \S\ref{sec:discussion} discusses what other evidence channels would be needed for attributes, counts and relations.

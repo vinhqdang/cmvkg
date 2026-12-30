@@ -1,0 +1,235 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Primary analysis: one question per image}
+\label{sec:main}
+
+\paragraph{COCO-3000}
+Table~\ref{tab:large} compares filtering, the confirmation-only baseline and CCRC on COCO-3000, where each split calibrates on $1{,}000$ images. The development images selected $q=0.5$, the widest candidate, for both models and both targets (Appendix Table~\ref{tab:largegate}).
+
+\begin{table}[t]
+\centering
+\caption{Primary analysis on COCO-3000: one question per image, $1{,}000$ calibration images, $400$ paired splits, $\delta=0.10$, gate $q=0.5$ chosen on separate development images. Coverage (\%) with the abort rate (\%) in parentheses; gains in points with $95\%$ image-bootstrap intervals, conditional on the selected gate; ``changed'' is the percentage of test
+items for which CCRC emits an answer other than the model's, over the splits that certify. Mean risk (\%) is the test-fold risk averaged over the splits that certify, and exceedance is unconditional: the fraction of all splits that certify a policy whose test-fold risk exceeds $\alpha$.}
+\label{tab:large}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/large}}
+\end{table}
+
+At $\alpha=0.10$ CCRC raises coverage from $85.6\%$ to $91.6\%$ for LLaVA-1.5 ($+6.1$ points) and from $92.0\%$ to $95.8\%$ for Qwen2-VL ($+3.9$), no split aborts, and both intervals exclude zero. The confirmation-only baseline obtains $+2.9$ and $+1.7$ points, about half of the gain, and substitution adds $+3.1$ and
+$+2.1$ points to it, again with intervals above zero. At $\alpha=0.15$ there is little left to gain: filtering already emits $96.3\%$ and $99.6\%$, and CCRC adds $1.1$ and $0.3$ points. Because the base error of Qwen2-VL ($11.4\%$) is already below the $15\%$ target on this benchmark, the small remaining gain primarily reflects the near-saturation of filtering coverage, and this setting provides little evidence about the need for substitution. The upper ends of the Qwen2-VL intervals lie far above the estimates because filtering aborts on some splits of some bootstrap datasets ($0.9\%$ of all bootstrap splits at $\alpha=0.10$ and $1.4\%$ at $0.15$), which count as zero coverage. For LLaVA-1.5 the rate is $0.02\%$ at $\alpha=0.10$ and zero at $0.15$, and the confirmation and substitution arms never abort. The mean test risk of the certified policies ranges from $8.13\%$ to $8.25\%$ across the six policies at $\alpha=0.10$, and the unconditional exceedance is at most $0.09$ in every row. All coverages at $\alpha=0.10$ lie below $(1-\mu)/(1-\alpha)$, the most that Proposition~\ref{prop:floor} allows a policy that only emits or abstains ($94.9\%$ for LLaVA-1.5 and $98.4\%$ for Qwen2-VL), so the gains are gains over the certified filter and no policy crosses the floor here.
+
+Table~\ref{tab:largeacct} shows what the emitted answers consist of. At $\alpha=0.10$, out of $1{,}000$ test questions CCRC changes $33$ answers for LLaVA-1.5 and $23$ for Qwen2-VL. Of these, $29$ and $20$ are corrections and $4$ and $3$ replace a right answer by a wrong one, a net reduction of $25$ and $17$ errors. Nearly all corrections concern objects the model missed: $92.6\%$ of the wrong$\to$right changes for LLaVA-1.5 and more than $99.9\%$ for Qwen2-VL. CCRC corrects $31\%$ and $24\%$ of the false negatives, against $4\%$ and almost none of the false positives.
+
+\begin{table}[t]
+\centering
+\caption{What CCRC emits on COCO-3000: average number per $1{,}000$ test questions, over the splits that certify. ``Accepted'' answers are the model's with a score above the threshold; ``repaired'' answers come from the region gated by the detector and either leave the model's answer unchanged or change it. ``Net corrected'' is wrong$\to$right minus right$\to$wrong. FP and FN: the model's false-positive and false-negative errors. Values are rounded to one decimal place; for Qwen2-VL at $\alpha=0.10$ one false-positive correction occurred across the $400$ test folds, fewer than $0.01$ per $1{,}000$ questions.}
+\label{tab:largeacct}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/large_acct}}
+\end{table}
+
+\paragraph{Four models at a $10\%$ risk target}\label{par:four}
+We ran the same protocol, with the same questions and detector scores, on two additional and newer models, LLaVA-OneVision-2.5-9B and Qwen3.8-27B. Table~\ref{tab:four} shows the four models at $\alpha=0.10$; \ref{app:newer} gives the details and the results at $\alpha=0.05$. CCRC adds $1.4$ to $6.1$ points of coverage to filtering, and substitution adds $0.9$ to $3.4$ points to confirmation. All eight intervals lie above zero. The models share the images and the detector, so this is evidence across backbones and not across datasets.
+
+The same gains can be read relative to what filtering leaves unanswered. CCRC abstains on $42\%$ and $48\%$ fewer questions than filtering for LLaVA-1.5 and Qwen2-VL, and on $56\%$ and $31\%$ fewer for LLaVA-OneVision-2.5 and Qwen3.8. Compared with confirmation alone, permitting substitution still removes $22\%$ to $45\%$ of the abstentions. The benefit depends on the target: for the two newer models at $\alpha=0.05$ the gate is narrow and the gains are $0.5$ and $0.1$ points, $3\%$ and $1\%$ of the abstentions.
+
+\begin{table}[t]
+\centering
+\caption{Four models on COCO-3000 at $\alpha=0.10$, one question per image, $400$ paired splits, gate $q=0.5$ for every model. The first two are the models of the primary analysis and the last two are additional models run under a separate plan (\ref{app:newer}). Top: coverage and gains in points. Bottom: abstention and its relative reduction. Brackets are $95\%$ image-bootstrap intervals. No split aborts.}
+\label{tab:four}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/four}}
+\end{table}
+
+\paragraph{POPE and AMBER}
+Table~\ref{tab:main} reports the same comparison on POPE and AMBER, with calibration on one randomly drawn question per image. The external gate fraction $q$ is a constant chosen on a different benchmark
+(AMBER for the POPE cells, POPE-3000 for AMBER), by running the same protocol there on random subsamples with the \emph{target's} number of images and keeping the candidate (filtering, or $q\in\{0.05,0.10,0.25,0.50\}$) with the highest mean coverage. Table~\ref{tab:confirm} separates confirmation from substitution, and Figure~\ref{fig:forest} plots the gains with their bootstrap intervals.
+
+\begin{table}[t]
+\centering
+\caption{POPE and AMBER: calibration on one question per image, thirds of the images per fold, $400$ paired splits, $\delta=0.10$. Test folds use all questions, so test values weight questions equally, whereas the controlled risk weights images equally (the two coincide on POPE; Table~\ref{tab:amberweight} gives both for AMBER). Coverage (\%) with the abort rate (\%) in parentheses; ``units'' is the mean number of calibration units; $q$ is the external
+gate (``none'': filtering was selected). The interval is the $95\%$ percentile interval of the outer image-level bootstrap, conditional on the selected gate. Exceedance (filter / CCRC) is unconditional, over all splits.}
+\label{tab:main}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/unit_main}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{What substitution adds to confirmation: gains in coverage (points) of confirmation alone over filtering and of CCRC over confirmation alone, with $95\%$ image-bootstrap intervals for the latter. ``changed'' is the percentage of test items for which CCRC emits an answer other than the model's, computed over the non-aborted splits only.}
+\label{tab:confirm}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/confirm}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_forest.png}
+\caption{Gain in coverage of CCRC over filtering with one question per calibration image (blue) and with all questions pooled (gray, item-level; Theorem~\ref{thm:validity} does not apply). COCO-3000, above the dashed line, has one question per image. Points are means over $400$ splits of the original
+benchmark; bars are $95\%$ image-bootstrap intervals.}
+\label{fig:forest}
+\end{figure}
+
+With one question per image the calibration samples are small. On the three small POPE cells, with $25$ or $33$ calibration images, $94$--$99\%$ of splits abort at $\alpha=0.10$ and $74$--$97\%$ at $\alpha=0.15$; fewer than $38$ units cannot certify $\alpha=0.10$ once a single error is seen
+(Lemma~\ref{lem:kstart}). POPE-1500 ($83$ units) aborts on $81$--$82\%$ of splits at $\alpha=0.10$ and $14$--$15\%$ at $0.15$.
+Where a comparison is possible the gain of CCRC over filtering is small: $+1.6$ and $+1.8$ points on POPE-1500, $+1.7$ and $+1.4$ on POPE-3000,
+and $+2.2$ on AMBER at $\alpha=0.15$. On AMBER at $\alpha=0.10$ it is negative ($-3.1$ points), where CCRC aborts on $9\%$ of splits and filtering on none: the repaired items enter the first hypothesis of the sequence, and their errors sometimes fail it.
+The bootstrap interval of the gain lies above zero in three of the twelve combinations: POPE-1500 at $\alpha=0.15$ and POPE-3000 at both targets. Aborts are frequent in the bootstrap datasets too: on AMBER at $\alpha=0.10$ CCRC aborts on $14\%$ of bootstrap splits and filtering on none, and on POPE-3000 at the same target the rates are $17\%$ and $19\%$. Both AMBER intervals include zero, so neither the gain at $0.15$ nor the loss at $0.10$ is established. Substitution adds $0.8$ to $1.5$ points to confirmation on the two larger POPE cells, $+1.5$ on AMBER at $\alpha=0.15$ and $-0.5$ at $0.10$, and at most $0.5$ on the small cells. The gate selected for the POPE cells is mostly narrow ($q\le0.10$) or absent. On COCO-3000, the larger calibration sample coincides with the selection of a wider gate and larger substitution gains; differences in benchmark composition and score quality prevent us from attributing the entire improvement to calibration sample size. With small calibration samples, confirmation alone may be preferable when the incremental coverage from substitution is uncertain and changing a correct answer carries an additional cost.
+
+The unconditional exceedance is at most $0.10$ on every POPE cell. On AMBER, with the image weighting that the theorem refers to, it is $0.09$ and $0.11$ (filtering and CCRC) at $\alpha=0.10$ and $0.10$ and $0.12$ at $\alpha=0.15$ (Table~\ref{tab:amberweight}), slightly above $\delta$ in places; a test fold of about $320$ images cannot distinguish such values from those of a compliant policy with risk near $\alpha$ (\S\ref{sec:protocol}). Conditional on certifying, exceedance is high where aborts dominate: about half of
+the certifying splits on POPE-1500 at $\alpha=0.10$ exceed the target, because with few units mostly lucky calibration samples certify. A user who conditions on having obtained a certificate from a very small sample does not have the guarantee.
+
+\paragraph{Weighting of images on AMBER}
+AMBER images carry between $1$ and $10$ sampled questions, so the two risks of \eqref{eq:weight} differ. One uniformly drawn question per image targets the risk that weights \emph{images} equally; the item-level analysis targets the risk that weights \emph{questions} equally. In Table~\ref{tab:amberweight} the image-weighted risk of the selected
+policies is $0.2$ to $0.5$ points lower and the coverage about one point higher than the question-weighted ones. Targeting the question-weighted risk with size-weighted sampling, an exploratory analysis (\S\ref{sec:clusters}), is costly, since it keeps about a third of the images: at $\alpha=0.10$ coverage falls to $21.0\%$ and $21.7\%$ (filtering and CCRC) with $66$--$67\%$ aborts, and at $0.15$ to $63.4\%$ and $59.5\%$ with $2\%$ and $13\%$ aborts.
+
+\begin{table}[t]
+\centering
+\caption{AMBER under different calibration samples, external gate. ab: abort rate (\%). Pairs are question-weighted / image-weighted test-fold values: coverage (\%), risk of the certified policies (\%), and unconditional exceedance. The size-weighted experiment uses the observed maximum cluster size and is exploratory.}
+\label{tab:amberweight}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/amber_weight}}
+\end{table}
+
+\paragraph{Recovering power with whole images as units}
+Two changes that keep the image as the unit recover part of the loss (Appendix Table~\ref{tab:unitpower}): using all questions through the image-level test of Proposition~\ref{prop:cluster}, and giving calibration half of the images. On POPE-3000 at $\alpha=0.10$ filtering goes from $53.1\%$ (one question) to $66.4\%$ (image-level test) and $72.6\%$ (image-level test, half of the images), and
+CCRC from $54.9\%$ to $68.0\%$ and $73.4\%$. The image-level test certifies almost nothing with fewer than $40$ calibration images, nor with $83$ at $\alpha=0.10$. We regard these variants as secondary: the thirds were fixed first.
+
+\subsection{Secondary analysis: all questions pooled}
+\label{sec:item}
+
+The rest of this section, unless stated otherwise, pools all questions of the calibration images. Theorem~\ref{thm:validity} does not cover this calibration sample (\S\ref{sec:clusters}); ``certify'' then denotes the output of the fixed-sequence test only.
+Table~\ref{tab:item} compares CCRC with filtering on identical folds. With the size-matched external gate the gain is positive in all twelve (cell, $\alpha$) combinations, from $+0.8$ to
+$+7.2$ points, and the $95\%$
+interval excludes zero in seven. The larger
+gains occur where the calibration folds are large and the gate is $q=0.5$; on the small cells the selected gate is mostly $q=0.05$, which repairs $0.2$--$0.7\%$ of test items and
+gains $0.8$ to $1.8$ points.
+
+\begin{table}[t]
+\centering
+\caption{Item-level calibration (all questions pooled; Theorem~\ref{thm:validity} does not apply when an image carries several questions). Coverage (\%), abort rate (\%) in parentheses, $\delta=0.10$, $400$ paired
+splits, all items. Gain is the mean paired difference against filtering with the $95\%$ outer image-level bootstrap interval; $q$ is the external gate. Appendix Table~\ref{tab:itemfull} adds the remaining gate variants.}
+\label{tab:item}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/item_main}}
+\end{table}
+
+Choosing the gate on the fit fold is more variable: it gains $+2.5$ to $+7.8$ points on the cells with approximately $500$ or more calibration items and $-6.2$ to $+9.4$ on the small cells, because a gate chosen
+on a fit fold of $150$ items is itself noisy. The union over
+three gates pays $\delta/3$ per gate: it gains $+2.1$ to $+4.4$ points on the
+cells with approximately $500$ or more calibration items and changes coverage by $-16.5$ to $+0.2$ points on the others
+(\ref{app:audit}). Picking the external gate at the full size of the development benchmark, instead of the target's size, loses $5.5$ to $12.3$ points in four combinations and gains up to $10.1$ in others. The size-matched rule was defined after this was seen, so
+the comparison between the two is exploratory.
+
+\paragraph{Protocol and start of the sequence}
+\label{sec:ladder}\label{sec:start}
+Two protocol choices matter as much as the repair (\ref{app:ladder}). A conventional implementation (item-level folds, thresholds and gate as quantiles of the calibration fold, start at $e_0=0$) makes CCRC abort on $72\%$ of splits on AMBER, with coverage $26.2\%$ against $91.0\%$ for filtering (items with a detector value only, hence the high coverage). With image-grouped folds, value-indexed thresholds and the analytic start it reaches $89.9\%$, so the apparent loss is a property of that protocol.
+The start of the sequence hardly matters on the cells with at least $250$ images. On the cells with $150$--$200$ calibration items filtering coverage at $\alpha=0.10$ ranges from $22\%$ to $45\%$ on POPE-adv LLaVA as $e_0$ and $c$ vary, a larger effect than that of the repair. We use $e_0=1$, $c=1.5$ throughout, fixed before the final runs following Lemma~\ref{lem:kstart}.
+
+\subsection{What a repair is}
+\label{sec:accounting}
+
+Table~\ref{tab:acct} gives the accounting for POPE and AMBER in the pooled analysis, as Table~\ref{tab:largeacct} does for COCO. It depends on the gate. With the small gate ($q=0.05$) the answer is changed for at most $0.48\%$ of test items, and on POPE-adv Qwen2-VL
+the detector agrees with the model on all repaired items and no answer changes. With the large gate ($q=0.5$) at $\alpha=0.10$ the repaired mass
+is $4.4\%$ (AMBER) and $10.2\%$ (POPE-3000) of test items and the answer changes for $2.4\%$ and $5.7\%$. These changes are mostly right: $80\%$ on POPE-3000 and $93\%$ on AMBER.
+With the default pooled-margin gate, false positives are corrected only at $q=0.5$ ($5.0\%$ of them on POPE-3000 and $4.2\%$ on
+AMBER). Appendix Table~\ref{tab:sym} reports one-sided and polarity-symmetric gates; gating negative detections separately corrects almost no false positives either ($8$ on AMBER over $400$ splits).
+
+\begin{table}[t]
+\centering
+\caption{Accounting of repaired items, item-level calibration, external gate, all items, pooled over the test folds of the non-aborted splits.
+``Repaired'' and ``answer changed'' are percentages of test items; the next five columns are percentages of repaired
+items. ``FP corrected'' is the number of the model's false-positive errors (it said yes, gold is no) whose emitted answer was
+corrected, over the number of such errors; ``FN corrected'' is the share of the model's false-negative errors corrected.}
+\label{tab:acct}
+\small
+\resizebox{\textwidth}{!}{\input{tables/acct}}
+\end{table}
+
+\paragraph{Confirmation against substitution in the pooled analysis}
+Confirmation alone gains $+0.5$ to $+4.2$ points over filtering, and substitution adds $-0.8$ to $+4.5$ points to that (left half of Table~\ref{tab:confirm}). With $q=0.05$ the added value is at most
+$+0.7$ points, and exactly zero on POPE-adv Qwen2-VL at $\alpha=0.10$. With $q=0.5$ it is $+2.2$ to $+4.5$ points on the cells with approximately $500$ or more calibration items, and $+0.2$ and $-0.8$ on the two small cells.
+
+\paragraph{Where the gain comes from}
+For this decomposition the gate is fixed at $q=0.10$ and only splits in which both arms certify are used. If the selected threshold does not move, the gain equals the repaired mass at filtering's own threshold; a dilution term appears when repairs lower the emitted risk and let the threshold open further. The threshold differs between the two arms on $3$--$33\%$ of splits and the dilution term is $0.06$ to $1.5$ points; the first term is the larger one in ten of the twelve combinations (Appendix Table~\ref{tab:dilution}).
+
+\subsection{Where the coverage comes from}
+\label{sec:score}\label{sec:overlap}
+
+Table~\ref{tab:ablation} varies the score and the source of the emitted answer. Detector features in the correctness score raise filtering coverage by $9$ to $12$ points at $\alpha=0.10$, more than repair adds to the full score. The detector is both an input to the score and the second predictor, so the two channels overlap. When its features are removed from the score, CCRC still gains $6$ to $12$ points over the corresponding filter on these cells at $\alpha=0.10$, and stays at or below the full pipeline in $10$ of the $12$ combinations of all cells (Appendix Table~\ref{tab:detfree}).
+The detector's raw accuracy matches the model's on POPE ($83.1\%$ against $81.9\%$ on POPE-1500), but its own margin is a weaker selective score, so emitting only the detector's answers covers less (Appendix Table~\ref{tab:detonly}).
+A design without a second predictor would negate the model's answer where the score is lowest. The negated answer is wrong exactly when the model was right, and this self-repair loses most of the coverage on POPE (\ref{app:selfrepair}). The image--text similarity scorer of ConfLVLM \citep{conflvlm} certifies $0.5\%$ on POPE-1500 at $\alpha=0.10$ and model confidence alone $41.0\%$ (Appendix Table~\ref{tab:scores}).
+
+\begin{table}[t]
+\centering
+\caption{What the coverage depends on: coverage (\%) with the abort rate (\%) in parentheses, item-level calibration, external gate, $400$ splits. ``The VLM's own signals'' are its probability and confidence; the full score adds the detector features. The other cells and scores are in \ref{app:scores}.}
+\label{tab:ablation}
+\small
+\resizebox{\textwidth}{!}{\input{tables/ablation}}
+\end{table}
+
+\paragraph{Items without usable evidence}
+\label{sec:noevidence}
+$1689$ of $3000$ AMBER items have no detector value and keep the channel-1 decision. Where the detector never applies, CCRC reduces to filtering: on MME, GQA and HallusionBench filtering covers $0.9\%$, $8.5\%$
+and $0\%$ at $\alpha=0.10$ (Appendix Table~\ref{tab:sweep}).
+
+\paragraph{Composition with a mitigation decoder}
+On POPE-adversarial with visual contrastive decoding \citep{vcd} (base risk $19.7\%$),
+CCRC gains $+0.8$ and $+2.4$ points over filtering at $\alpha=0.10$ and $0.15$ in the pooled analysis; with one question per image both arms abort on $92$--$98\%$ of splits and nothing can be concluded.
+
+\subsection{Examples and failures}
+\label{sec:examples}
+
+Figure~\ref{fig:qualitative} shows accepted, repaired and abstained items; Figure~\ref{fig:failures} shows accepted answers that are wrong, which any selective predictor with a risk target above zero may emit. Once the correctness score exceeds the acceptance threshold, CCRC emits the model's answer regardless of the detector's prediction \eqref{eq:policy}. Consequently, even a decisive detector cannot correct a confidently accepted error under the current policy, whether the error is a false positive or a missed object. Repair addresses only the low-score items on which the detector is decisive.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_failures.png}
+\caption{Accepted answers that are wrong under the policy of Figure~\ref{fig:qualitative}: two confident false positives and two confident misses (LLaVA-1.5 on POPE, held-out images). The split is that of Figure~\ref{fig:qualitative} and is illustrative: it uses item-level calibration and the exploratory gate $q=0.10$, to which Theorem~\ref{thm:validity} does not apply.}
+\label{fig:failures}
+\end{figure}
+
+\subsection{Transferring the score and then recalibrating on the target benchmark}
+\label{sec:transfer}
+
+Table~\ref{tab:transfer} fits the correctness score, the threshold grid and the gate on one benchmark and uses
+the target only for calibration and test. We transfer the fitted score, threshold grid and repair gate, and repeat calibration using labelled target data, with one question per image as in the primary analysis. The guarantee is not transferred. It comes from the target calibration sample, whose units satisfy Assumption~\ref{ass:iid} if the target images are independently sampled, and without labelled target data nothing is certified.
+The pooled columns are an empirical assessment without a finite-sample guarantee.
+
+\begin{table}[t]
+\centering
+\caption{Transferring the score and then recalibrating on the target benchmark, $400$ splits. Score model, threshold grid and gate come from the source; calibration and test folds come from the target. Coverage (\%), abort rate (\%) in parentheses; the exceedance is that of CCRC, unconditional and with images weighted equally. The external gate is selected separately for each calibration procedure: $q_{\mathrm{one}}$ and $q_{\mathrm{pooled}}$ are the gate fractions used for one-question-per-image and pooled calibration, and ``none'' means that the development procedure selected filtering for that calibration scheme. In-domain CCRC
+is the result of Table~\ref{tab:main}, with the score and grid fitted on the target's own fit fold.}
+\label{tab:transfer}
+\scriptsize
+\resizebox{\textwidth}{!}{\input{tables/transfer}}
+\end{table}
+
+At $\alpha=0.10$ recalibration with one question per image fails: no split certifies on AMBER, and $94$--$95\%$ abort on POPE-3000. At $\alpha=0.15$ CCRC covers $56.3\%$ on AMBER, where transferred filtering certifies nothing, and $48.4\%$ on POPE-3000 against $34.5\%$ for filtering, compared with $76.0\%$ and $82.3\%$ in domain. The difference between filtering and CCRC is almost entirely recovered by confirmation alone. This suggests that detector agreement remains useful when the transferred score and threshold grid perform poorly on the target benchmark. It
+should not be read as the gain of repair. With all questions pooled fewer splits abort, and CCRC covers $48.8\%$ to $80.3\%$. On the three small POPE cells $81\%$ or more of the splits abort with one question per image (Appendix Table~\ref{tab:transfersmall}). A transferred score is thus usable after recalibration only at the looser target or with more target images, and at a cost in coverage.
+
+\subsection{Auditing validity}
+\label{sec:validity-audit}
+
+\paragraph{Real data}
+Across all $72$ combinations of setting, target and policy variant in the item-level analysis (Appendix Table~\ref{tab:audit}), the unconditional test-fold exceedance ranges from $0.03$ to $0.14$, and the confident-violation rate never exceeds $0.03$. The latter is a diagnostic here, because its binomial interpretation needs independent test observations and these test folds pool several questions per image. We treat this as consistent with
+validity and not as proof: with test folds of $150$--$1000$ items and risks near $\alpha$, exceedance of the
+realised fold risk is expected.
+
+\paragraph{Known population}
+This simulation-based audit uses a generative population in which the risk of the selected policy is computed on a large reference sample of $400{,}000$ items. Items come in image clusters of six with a shared random effect that sets the intra-image
+correlation of errors (ICC); the score is the best item-level predictor; channel 2 is right with probability
+$1-\frac12e^{-4v}$ at margin $v$. We audit $\Pr[\Risk(\pi_{\hat\jmath})>\alpha]$, counting aborts as compliant.
+Table~\ref{tab:unitsim} compares the calibration samples with the same images available to each. Pooling all questions reaches an exceedance of $0.111$ at ICC $0.26$; one question per image stays at or below $0.058$ and the image-level test of Proposition~\ref{prop:cluster} at or below $0.029$ in all $24$ cells. With $450$ calibration images the image-level test covers
+more than one question per image in all cells at ICC $0$ and $0.08$ and, at ICC $0.26$, only with repair; with $150$ images it goes either way.
+
+\begin{table}[t]
+\centering
+\caption{Known-population comparison of calibration samples, $\alpha=\delta=0.10$, six questions per image, $2000$ trials: unconditional exceedance $\Pr[\Risk>\alpha]$, and mean coverage (\%) in parentheses.}
+\label{tab:unitsim}
+\small
+\resizebox{\textwidth}{!}{\input{tables/unit_sim}}
+\end{table}
+
+\ref{app:validity} compares value-indexed with rank-indexed thresholds at two targets. With i.i.d.\ items the exceedance is at most $0.064$ for both; at ICC $0.26$ it rises to $0.132$ for the value-indexed and $0.14$ for the rank-indexed family, and one item per image brings it back to at most $0.062$. The exceedance of the pooled sample need not grow steadily with the ICC (Table~\ref{tab:unitsim}). In the benchmarks used here the measured ICC of the \emph{model's} errors is slightly negative (Table~\ref{tab:cohort}). This does not determine the dependence among the errors of a selected CCRC policy, so it is no substitute for calibrating on independent units.
