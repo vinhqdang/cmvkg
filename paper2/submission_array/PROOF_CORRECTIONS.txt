@@ -1,0 +1,40 @@
+Corrections to apply at proof stage, ARRAY-D-26-08345R1
+Reference numbers are those of the accepted manuscript.
+
+REFERENCES
+
+[5] Replace "arXiv:2606.16667Version 4, 21 July 2026 (2026)" with:
+    arXiv preprint arXiv:2606.16667, version 4 (2026). https://arxiv.org/abs/2606.16667v4
+
+[6] Replace the whole entry with:
+    M. Atabuzzaman, C. Alexander, C. Thomas, IntroConformal: Conformal factuality guarantees for large vision-language models via introspective signals, in: Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026, pp. 58747-58764. doi:10.18653/2026.emnlp-main.2585
+
+[11] Replace the whole entry with:
+    V. Kotte, When can risk control certify LLM outputs? Feasibility under abstention budgets, arXiv preprint arXiv:2606.29054, version 3 (2026). https://arxiv.org/abs/2606.29054v3
+
+[34] The last two authors are D.-H. Wang, X.-Y. Zhang, in that order. Add: pp. 3981-3990, doi:10.1145/3746027.3755271
+
+[60] Replace the whole entry with:
+    T. Wang, Y. Shi, Y. Yan, H. Zhang, Inference-time conformal reasoning with valid factuality control for large language models, in: International Conference on Machine Learning (ICML), Vol. 306 of PMLR, 2026, pp. 129832-129850. https://proceedings.mlr.press/v306/wang26gw.html
+
+[61] Replace the whole entry with:
+    Z. Jiang, A. Liu, B. Van Durme, Conformal linguistic calibration: Trading-off between factuality and specificity, in: Advances in Neural Information Processing Systems 38 (NeurIPS), 2025, pp. 144394-144423. doi:10.52202/085713-4338
+
+[68] Replace the whole entry with:
+    W. Overman, M. Bayati, Conformal arbitrage: Risk-controlled balancing of competing objectives in language models, in: Advances in Neural Information Processing Systems 38 (NeurIPS), 2025, pp. 78334-78366. doi:10.52202/085713-2364
+
+[80] Pages 31798-31808 (not 32026-32036). Add: doi:10.1109/CVPR54509.2026.02987
+
+[84] Replace the whole entry with:
+    M. Lee, Y. Jung, S. Park, Online conformal abstention under adversarial bandit feedback, arXiv preprint arXiv:2506.14067, accepted at NeurIPS 2026 (2026). https://arxiv.org/abs/2506.14067
+
+TEXT
+
+Section 2, paragraph "The closest works", first sentence (follows from the new version of [11]).
+  Old: Kotte [11] proves the abstention floor for text-only structured generation and recommends relaxing α; the floor admits three responses:
+  New: Kotte [11] proves the abstention floor for bounded losses, studies it on text-only language model outputs, and recommends changing the model, the prompt or the loss, or relaxing the targets, when no score can meet them. The floor admits three responses:
+
+ALSO CHECK
+
+- Corresponding author: Minh Ngoc Dinh.
+- Author names, affiliations and ORCIDs.

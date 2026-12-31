@@ -78,8 +78,8 @@ conformal variants \citep{tecp,cover}. These scores interrogate the model about 
 detector and similarity scores are perceptual evidence from a distinct predictor.
 
 \paragraph{The closest works}
-Kotte \citep{crcimposs} proves the abstention floor for text-only structured generation and
-recommends relaxing $\alpha$; the floor admits three responses: relax the target, lower $\mu$ or
+Kotte \citep{crcimposs} proves the abstention floor for bounded losses, studies it on text-only language model outputs, and
+recommends changing the model, the prompt or the loss, or relaxing the targets, when no score can meet them. The floor admits three responses: relax the target, lower $\mu$ or
 sharpen the score, or change the action space. We take the third. BCEA \citep{bcea} sharpens the
 score: it spends a visual budget to re-read the image and recalibrates on post-acquisition
 scores, with a Bonferroni-corrected Clopper--Pearson test over a fixed threshold grid. The answer it emits is still the model's own, so it stays inside the premise of
